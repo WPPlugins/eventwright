@@ -1,0 +1,112 @@
+/* Eventwright admin. */
+.evw-muted {
+	color: #646970;
+}
+
+.evw-box .evw-fieldset {
+	margin: 0 0 1rem;
+	padding: 0.75rem 1rem;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+}
+
+.evw-box legend {
+	padding: 0 0.3rem;
+	font-weight: 600;
+}
+
+.evw-row,
+.evw-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+	gap: 0 1.25rem;
+}
+
+.evw-days label,
+.evw-box p > label + label {
+	margin-inline-end: 0.75rem;
+	white-space: nowrap;
+}
+
+.evw-checklist {
+	max-height: 9rem;
+	overflow: auto;
+	margin: 0.25rem 0 0.4rem;
+	padding: 0.4rem 0.6rem;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+}
+
+.evw-label {
+	font-weight: 400;
+}
+
+.evw-att-status {
+	display: inline-block;
+	padding: 0 0.45em;
+	border-radius: 3px;
+	background: #f0f0f1;
+}
+
+.evw-att-going {
+	background: #edfaef;
+	color: #00450c;
+}
+
+.evw-att-cancelled,
+.evw-att-not_going {
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+/* Block editor sidebar */
+.evw-panel .components-base-control + .components-base-control,
+.evw-panel .components-base-control + .components-notice,
+.evw-panel .components-notice + .components-base-control,
+.evw-panel .evw-inline,
+.evw-panel .evw-days-picker,
+.evw-panel .components-form-token-field {
+	margin-top: 12px;
+}
+
+.evw-panel .evw-inline {
+	display: flex;
+	gap: 8px;
+	align-items: flex-end;
+}
+
+.evw-panel .evw-inline > * {
+	flex: 1;
+}
+
+.evw-panel .evw-inline > .components-button {
+	flex: 0 0 auto;
+}
+
+.evw-panel .evw-days-picker {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-inline: 0;
+	padding: 0;
+	border: 0;
+}
+
+.evw-panel .evw-days-picker + .components-base-control,
+.evw-panel .components-radio-control {
+	margin-top: 16px;
+}
+
+.evw-panel .evw-days-picker legend {
+	width: 100%;
+	margin-bottom: 4px;
+	font-size: 11px;
+	font-weight: 500;
+	text-transform: uppercase;
+}
+
+.evw-panel .evw-help {
+	margin: 6px 0 0;
+	color: #757575;
+	font-size: 12px;
+}

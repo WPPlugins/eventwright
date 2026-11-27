@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "eventwright/event-details",
+	"title": "Event Details",
+	"category": "eventwright",
+	"icon": "info-outline",
+	"description": "Date, place, cost and organizer of the event. Add it to choose where the details appear on the event page.",
+	"keywords": [ "event", "date", "venue", "details" ],
+	"textdomain": "eventwright",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"eventId": { "type": "integer", "default": 0 }
+	},
+	"supports": { "html": false, "multiple": false, "spacing": { "margin": true, "padding": true } },
+	"editorScript": "eventwright-blocks",
+	"style": "eventwright"
+}

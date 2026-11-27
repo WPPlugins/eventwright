@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "eventwright/calendar",
+	"title": "Events Calendar",
+	"category": "eventwright",
+	"icon": "calendar-alt",
+	"description": "Month and list calendar of your events, with category filter and subscribe links.",
+	"keywords": [ "events", "calendar", "month", "agenda" ],
+	"textdomain": "eventwright",
+	"attributes": {
+		"view": { "type": "string", "default": "month", "enum": [ "month", "list" ] },
+		"categories": { "type": "array", "default": [], "items": { "type": "integer" } },
+		"showFilters": { "type": "boolean", "default": true },
+		"showSubscribe": { "type": "boolean", "default": true },
+		"perPage": { "type": "integer", "default": 10 },
+		"showImages": { "type": "boolean", "default": true }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ], "spacing": { "margin": true, "padding": true } },
+	"editorScript": "eventwright-blocks",
+	"style": "eventwright"
+}

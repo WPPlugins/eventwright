@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "eventwright/upcoming",
+	"title": "Upcoming Events",
+	"category": "eventwright",
+	"icon": "list-view",
+	"description": "A short list of the next events. Good for home pages and sidebars.",
+	"keywords": [ "events", "upcoming", "list", "next" ],
+	"textdomain": "eventwright",
+	"attributes": {
+		"limit": { "type": "integer", "default": 5 },
+		"categories": { "type": "array", "default": [], "items": { "type": "integer" } },
+		"showImages": { "type": "boolean", "default": false },
+		"showVenue": { "type": "boolean", "default": true },
+		"showAllLink": { "type": "boolean", "default": true },
+		"layout": { "type": "string", "default": "list", "enum": [ "list", "grid" ] }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ], "spacing": { "margin": true, "padding": true } },
+	"editorScript": "eventwright-blocks",
+	"style": "eventwright"
+}

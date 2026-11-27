@@ -1,0 +1,93 @@
+/* Eventwright: Events → Import screen. */
+.evw-importer__card {
+	max-width: 820px;
+	margin: 16px 0;
+	padding: 4px 24px 20px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.evw-importer__card h2 {
+	margin-top: 1em;
+}
+
+.evw-importer__list,
+.evw-importer__notes {
+	margin-left: 1.5em;
+	list-style: disc;
+}
+
+.evw-importer__notes {
+	color: #50575e;
+}
+
+.evw-importer__next {
+	margin-left: 1.5em;
+}
+
+.evw-importer__next li,
+.evw-importer__list li {
+	margin-bottom: 6px;
+}
+
+.evw-importer__actions {
+	margin: 20px 0 8px;
+}
+
+.evw-importer__progress {
+	margin: 16px 0 4px;
+}
+
+.evw-importer__progress[hidden],
+.evw-importer .notice[hidden] {
+	display: none;
+}
+
+.evw-importer__bar {
+	height: 14px;
+	overflow: hidden;
+	background: #f0f0f1;
+	border-radius: 7px;
+}
+
+.evw-importer__bar span {
+	display: block;
+	width: 0;
+	height: 100%;
+	background: #2271b1;
+	border-radius: 7px;
+	transition: width 0.3s ease;
+}
+
+.evw-importer__status {
+	margin: 8px 0 0;
+	font-weight: 600;
+}
+
+.evw-importer__report.is-fresh {
+	border-left: 4px solid #00a32a;
+}
+
+.evw-importer__warnings li {
+	color: #8a5a00;
+}
+
+.evw-importer__undo-button.button {
+	color: #b32d2e;
+	border-color: #b32d2e;
+}
+
+.evw-importer__undo-button.button:hover,
+.evw-importer__undo-button.button:focus {
+	color: #fff;
+	background: #b32d2e;
+	border-color: #b32d2e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.evw-importer__bar span {
+		transition: none;
+	}
+}

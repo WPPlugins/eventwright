@@ -94,6 +94,7 @@
 							value: a.view,
 							options: [
 								{ value: 'month', label: __( 'Month', 'eventwright' ) },
+								{ value: 'week', label: __( 'Week', 'eventwright' ) },
 								{ value: 'list', label: __( 'List', 'eventwright' ) },
 							],
 							onChange: function ( v ) {

@@ -43,6 +43,7 @@ class Rest {
 					),
 					'evwr_view'  => array( 'type' => 'string' ),
 					'evwr_month' => array( 'type' => 'string' ),
+					'evwr_week'  => array( 'type' => 'string' ),
 					'evwr_day'   => array( 'type' => 'string' ),
 					'evwr_cat'   => array( 'type' => 'string' ),
 					'evwr_page'  => array( 'type' => 'integer' ),

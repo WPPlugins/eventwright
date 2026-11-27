@@ -19,7 +19,7 @@ class Views {
 	 *
 	 * @var string[]
 	 */
-	const STATE_KEYS = array( 'evwr_view', 'evwr_month', 'evwr_day', 'evwr_cat', 'evwr_page' );
+	const STATE_KEYS = array( 'evwr_view', 'evwr_month', 'evwr_week', 'evwr_day', 'evwr_cat', 'evwr_page' );
 
 	/**
 	 * Read view state from the request (query vars first, then $_GET).
@@ -49,6 +49,7 @@ class Views {
 		$out  = array(
 			'view'  => '',
 			'month' => '',
+			'week'  => '',
 			'day'   => '',
 			'cat'   => '',
 			'page'  => 1,
@@ -58,7 +59,7 @@ class Views {
 			if ( isset( Compat_TEC::VIEWS[ $view ] ) ) {
 				$view = Compat_TEC::VIEWS[ $view ];
 			}
-			$out['view'] = in_array( $view, array( 'month', 'list', 'past' ), true ) ? $view : '';
+			$out['view'] = in_array( $view, array( 'month', 'week', 'list', 'past' ), true ) ? $view : '';
 		}
 		if ( ! empty( $state['evwr_month'] ) && preg_match( '/^(\d{4})-(\d{2})$/', $state['evwr_month'], $m ) && (int) $m[2] >= 1 && (int) $m[2] <= 12 && (int) $m[1] > 1900 && (int) $m[1] < 2200 ) {
 			$out['month'] = $state['evwr_month'];
@@ -66,6 +67,10 @@ class Views {
 		if ( ! empty( $state['evwr_day'] ) ) {
 			$d          = eventwright_sanitize_local_datetime( $state['evwr_day'] );
 			$out['day'] = $d ? substr( $d, 0, 10 ) : '';
+		}
+		if ( ! empty( $state['evwr_week'] ) ) {
+			$d           = eventwright_sanitize_local_datetime( $state['evwr_week'] );
+			$out['week'] = $d ? substr( $d, 0, 10 ) : '';
 		}
 		if ( ! empty( $state['evwr_cat'] ) ) {
 			$parts      = explode( '/', trim( (string) $state['evwr_cat'], '/' ) );
@@ -97,7 +102,7 @@ class Views {
 			)
 		);
 		return array(
-			'view'           => in_array( $atts['view'], array( 'month', 'list' ), true ) ? $atts['view'] : 'month',
+			'view'           => in_array( $atts['view'], array( 'month', 'week', 'list' ), true ) ? $atts['view'] : 'month',
 			'categories'     => self::term_ids( $atts['categories'] ),
 			'show_filters'   => self::to_bool( $atts['show_filters'] ),
 			'show_subscribe' => self::to_bool( $atts['show_subscribe'] ),
@@ -224,6 +229,8 @@ class Views {
 		}
 		if ( 'month' === $view ) {
 			$html .= self::month_grid( $month, $cats, $base );
+		} elseif ( 'week' === $view ) {
+			$html .= self::week_grid( self::week_start( $state ), $cats, $base );
 		} else {
 			$html .= self::list_view( 'past' === $view, $state['day'], $state['page'], $cats, $atts, $base );
 		}
@@ -259,6 +266,17 @@ class Views {
 				$html .= '<a class="evw-btn evw-today" rel="nofollow" href="' . esc_url( add_query_arg( 'evwr_month', $today, $base ) ) . '">' . esc_html__( 'Today', 'eventwright' ) . '</a>';
 			}
 			$html .= '<h2 class="evw-title" aria-live="polite">' . esc_html( eventwright_format_local( 'F Y', $month . '-01 00:00:00' ) ) . '</h2>';
+		} elseif ( 'week' === $view ) {
+			$ws    = self::week_start( $state );
+			$prev  = self::add_days( $ws, -7 );
+			$next  = self::add_days( $ws, 7 );
+			$today = self::week_start( array() );
+			$html .= '<a class="evw-btn evw-prev" rel="nofollow" href="' . esc_url( add_query_arg( array( 'evwr_view' => 'week', 'evwr_week' => $prev ), $base ) ) . '"><span aria-hidden="true">&lsaquo;</span><span class="evw-sr">' . esc_html__( 'Previous week', 'eventwright' ) . '</span></a>';
+			$html .= '<a class="evw-btn evw-next" rel="nofollow" href="' . esc_url( add_query_arg( array( 'evwr_view' => 'week', 'evwr_week' => $next ), $base ) ) . '"><span aria-hidden="true">&rsaquo;</span><span class="evw-sr">' . esc_html__( 'Next week', 'eventwright' ) . '</span></a>';
+			if ( $ws !== $today ) {
+				$html .= '<a class="evw-btn evw-today" rel="nofollow" href="' . esc_url( add_query_arg( array( 'evwr_view' => 'week', 'evwr_week' => $today ), $base ) ) . '">' . esc_html__( 'Today', 'eventwright' ) . '</a>';
+			}
+			$html .= '<h2 class="evw-title" aria-live="polite">' . esc_html( self::week_title( $ws ) ) . '</h2>';
 		} else {
 			$title = 'past' === $view ? __( 'Past events', 'eventwright' ) : __( 'Upcoming events', 'eventwright' );
 			if ( 'past' !== $view && $state['day'] ) {
@@ -289,7 +307,9 @@ class Views {
 						}
 					}
 				}
-				if ( 'month' !== $view ) {
+				if ( 'week' === $view ) {
+					$html .= '<input type="hidden" name="evwr_view" value="week"><input type="hidden" name="evwr_week" value="' . esc_attr( self::week_start( $state ) ) . '">';
+				} elseif ( 'month' !== $view ) {
 					$html .= '<input type="hidden" name="evwr_view" value="' . esc_attr( $view ) . '">';
 				} else {
 					$html .= '<input type="hidden" name="evwr_month" value="' . esc_attr( $month ) . '">';
@@ -307,10 +327,122 @@ class Views {
 			}
 		}
 		$html .= '<nav class="evw-views" aria-label="' . esc_attr__( 'Calendar view', 'eventwright' ) . '">';
-		$html .= '<a class="evw-btn" rel="nofollow" href="' . esc_url( add_query_arg( 'evwr_view', 'month', $base ) ) . '"' . ( 'month' === $view ? ' aria-current="page"' : '' ) . '>' . esc_html__( 'Month', 'eventwright' ) . '</a>';
+		$month_args = 'week' === $view ? array( 'evwr_view' => 'month', 'evwr_month' => substr( self::week_start( $state ), 0, 7 ) ) : array( 'evwr_view' => 'month' );
+		$html .= '<a class="evw-btn" rel="nofollow" href="' . esc_url( add_query_arg( $month_args, $base ) ) . '"' . ( 'month' === $view ? ' aria-current="page"' : '' ) . '>' . esc_html__( 'Month', 'eventwright' ) . '</a>';
+		$html .= '<a class="evw-btn evw-view-week-link" rel="nofollow" href="' . esc_url( add_query_arg( array( 'evwr_view' => 'week', 'evwr_week' => 'month' === $view ? self::week_start( array( 'month' => $month ) ) : self::week_start( $state ) ), $base ) ) . '"' . ( 'week' === $view ? ' aria-current="page"' : '' ) . '>' . esc_html__( 'Week', 'eventwright' ) . '</a>';
 		$html .= '<a class="evw-btn" rel="nofollow" href="' . esc_url( add_query_arg( 'evwr_view', 'list', $base ) ) . '"' . ( 'list' === $view ? ' aria-current="page"' : '' ) . '>' . esc_html__( 'List', 'eventwright' ) . '</a>';
 		$html .= '</nav>';
 		$html .= '</div></div>';
+		return $html;
+	}
+
+	/**
+	 * Add days to a Y-m-d date.
+	 *
+	 * @param string $date Date.
+	 * @param int    $days Days (may be negative).
+	 * @return string
+	 */
+	private static function add_days( $date, $days ) {
+		return gmdate( 'Y-m-d', strtotime( $date . ' 00:00:00 UTC' ) + $days * DAY_IN_SECONDS );
+	}
+
+	/**
+	 * First day (Y-m-d) of the week shown, honouring the site's "week starts on" setting.
+	 *
+	 * @param array $state View state (uses week, day or month; empty = this week).
+	 * @return string
+	 */
+	public static function week_start( array $state ) {
+		if ( ! empty( $state['week'] ) ) {
+			$anchor = $state['week'];
+		} elseif ( ! empty( $state['day'] ) ) {
+			$anchor = $state['day'];
+		} elseif ( ! empty( $state['month'] ) && substr( eventwright_today_local(), 0, 7 ) !== $state['month'] ) {
+			$anchor = $state['month'] . '-01';
+		} else {
+			$anchor = substr( eventwright_today_local(), 0, 10 );
+		}
+		$week_start = (int) get_option( 'start_of_week', 1 );
+		$dow        = (int) gmdate( 'w', strtotime( $anchor . ' 00:00:00 UTC' ) );
+		return self::add_days( $anchor, -( ( $dow - $week_start + 7 ) % 7 ) );
+	}
+
+	/**
+	 * Title of a week, like "Nov 22 - 28, 2026".
+	 *
+	 * @param string $start First day.
+	 * @return string
+	 */
+	private static function week_title( $start ) {
+		$end = self::add_days( $start, 6 );
+		$a   = $start . ' 00:00:00';
+		$b   = $end . ' 00:00:00';
+		if ( substr( $start, 0, 4 ) !== substr( $end, 0, 4 ) ) {
+			return eventwright_format_local( 'M j, Y', $a ) . ' – ' . eventwright_format_local( 'M j, Y', $b );
+		}
+		if ( substr( $start, 0, 7 ) !== substr( $end, 0, 7 ) ) {
+			return eventwright_format_local( 'M j', $a ) . ' – ' . eventwright_format_local( 'M j, Y', $b );
+		}
+		return eventwright_format_local( 'M j', $a ) . ' – ' . eventwright_format_local( 'j, Y', $b );
+	}
+
+	/**
+	 * Week view: seven day columns on wide screens, a plain day-by-day list on phones.
+	 *
+	 * @param string $start First day of the week (Y-m-d).
+	 * @param int[]  $cats  Category ids.
+	 * @param string $base  Base URL.
+	 * @return string
+	 */
+	public static function week_grid( $start, array $cats, $base ) {
+		$end   = self::add_days( $start, 6 );
+		$today = eventwright_today_local();
+		$rows  = Occurrences::query(
+			array(
+				'from'        => $start . ' 00:00:00',
+				'to'          => $end . ' 23:59:59',
+				'categories'  => $cats,
+				'hide_hidden' => true,
+			)
+		);
+		self::prime( $rows );
+		$by_day = array();
+		foreach ( $rows as $row ) {
+			$d    = max( substr( $row['start_local'], 0, 10 ), $start );
+			$last = min( self::effective_end_date( $row ), $end );
+			$n    = 0;
+			while ( $d <= $last && $n++ < 8 ) {
+				$by_day[ $d ][] = $row;
+				$d              = self::add_days( $d, 1 );
+			}
+		}
+		$html = '<div class="evw-week">';
+		for ( $i = 0; $i < 7; $i++ ) {
+			$date    = self::add_days( $start, $i );
+			$classes = array( 'evw-week-day' );
+			if ( $date === $today ) {
+				$classes[] = 'evw-is-today';
+			}
+			if ( $date < $today ) {
+				$classes[] = 'evw-is-past';
+			}
+			$classes[] = empty( $by_day[ $date ] ) ? 'evw-week-empty' : 'evw-has-events';
+			$html     .= '<section class="' . esc_attr( implode( ' ', $classes ) ) . '">';
+			$html     .= '<h3 class="evw-week-day-title"><time datetime="' . esc_attr( $date ) . '"><span class="evw-week-dow">' . esc_html( eventwright_format_local( 'D', $date . ' 00:00:00' ) ) . '</span> <span class="evw-week-date">' . esc_html( eventwright_format_local( self::short_date_format(), $date . ' 00:00:00' ) ) . '</span></time></h3>';
+			if ( ! empty( $by_day[ $date ] ) ) {
+				$html .= '<ul class="evw-agenda-list">';
+				foreach ( $by_day[ $date ] as $row ) {
+					$html .= self::agenda_item( $row );
+				}
+				$html .= '</ul>';
+			}
+			$html .= '</section>';
+		}
+		$html .= '</div>';
+		if ( ! $by_day ) {
+			$html .= '<p class="evw-empty">' . esc_html__( 'No events this week.', 'eventwright' ) . '</p>';
+		}
 		return $html;
 	}
 

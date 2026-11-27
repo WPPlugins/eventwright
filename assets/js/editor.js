@@ -661,6 +661,15 @@
 						__nextHasNoMarginBottom: true,
 						__next40pxDefaultSize: true,
 					} ),
+					el( C.ToggleControl, {
+						label: __( 'Waitlist when full', 'eventwright' ),
+						help: __( 'Guests join a waitlist and are promoted in order when a place opens.', 'eventwright' ),
+						checked: !! meta._evwr_rsvp_waitlist,
+						onChange: function ( v ) {
+							m.set( { _evwr_rsvp_waitlist: v } );
+						},
+						__nextHasNoMarginBottom: true,
+					} ),
 					el( C.TextControl, {
 						label: __( 'Most people per RSVP', 'eventwright' ),
 						type: 'number',

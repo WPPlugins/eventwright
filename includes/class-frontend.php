@@ -82,6 +82,7 @@ class Frontend {
 			'eventwrightData',
 			array(
 				'rest'  => esc_url_raw( rest_url( 'eventwright/v1/calendar' ) ),
+				'ajax'  => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
 				'error' => __( 'Could not load events. Please reload the page.', 'eventwright' ),
 			)
 		);
@@ -270,6 +271,7 @@ class Frontend {
 			}
 			$html .= '</p>';
 		}
+		$html .= Maps::button( $venue );
 		$bits = array();
 		if ( $venue['phone'] ) {
 			$bits[] = '<a href="' . esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $venue['phone'] ) ) . '">' . esc_html( $venue['phone'] ) . '</a>';

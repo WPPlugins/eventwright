@@ -48,6 +48,7 @@ class Settings {
 			'rsvp_collect_phone' => 0,
 			'load_css'           => 1,
 			'map_provider'       => 'google',
+			'show_map'           => 0,
 			'delete_on_uninstall' => 0,
 		);
 	}
@@ -125,7 +126,7 @@ class Settings {
 			$out['list_per_page'] = max( 1, min( 100, absint( $input['list_per_page'] ) ) );
 		}
 		if ( isset( $input['default_view'] ) ) {
-			$out['default_view'] = in_array( $input['default_view'], array( 'month', 'list' ), true ) ? $input['default_view'] : 'month';
+			$out['default_view'] = in_array( $input['default_view'], array( 'month', 'week', 'list' ), true ) ? $input['default_view'] : 'month';
 		}
 		if ( isset( $input['map_provider'] ) ) {
 			$out['map_provider'] = in_array( $input['map_provider'], array( 'google', 'osm', 'none' ), true ) ? $input['map_provider'] : 'google';
@@ -137,12 +138,18 @@ class Settings {
 			$out['rsvp_from_name'] = sanitize_text_field( $input['rsvp_from_name'] );
 		}
 		// Checkboxes: from the settings form a missing box means off; from code only given keys change.
-		foreach ( array( 'tec_urls', 'show_past_in_list', 'rsvp_default', 'rsvp_collect_phone', 'load_css', 'delete_on_uninstall' ) as $key ) {
+		foreach ( array( 'tec_urls', 'show_past_in_list', 'rsvp_default', 'rsvp_collect_phone', 'load_css', 'delete_on_uninstall', 'show_map' ) as $key ) {
 			if ( ! empty( $input['_form'] ) || array_key_exists( $key, $input ) ) {
 				$out[ $key ] = empty( $input[ $key ] ) ? 0 : 1;
 			}
 		}
-		return $out;
+		/**
+		 * Filters the sanitised settings before they are saved. Add-ons copy their own keys from $input here.
+		 *
+		 * @param array $out   Sanitised settings (all current settings, with the changes applied).
+		 * @param array $input Raw input from the settings form.
+		 */
+		return apply_filters( 'eventwright_settings_sanitize', $out, $input );
 	}
 
 	/**

@@ -239,6 +239,7 @@ class Post_Types {
 			'_evwr_recurrence'    => array( 'string', '' ),
 			'_evwr_hide_from_lists' => array( 'boolean', false ),
 			'_evwr_rsvp_enabled'  => array( 'boolean', false ),
+			'_evwr_rsvp_waitlist' => array( 'boolean', false ),
 			'_evwr_rsvp_capacity' => array( 'integer', 0 ),
 			'_evwr_rsvp_max_per'  => array( 'integer', 10 ),
 			'_evwr_rsvp_closes'   => array( 'string', '' ),
@@ -337,6 +338,7 @@ class Post_Types {
 				return eventwright_sanitize_local_datetime( $value );
 			case '_evwr_all_day':
 			case '_evwr_rsvp_enabled':
+			case '_evwr_rsvp_waitlist':
 			case '_evwr_hide_from_lists':
 				return (bool) $value;
 			case '_evwr_timezone':

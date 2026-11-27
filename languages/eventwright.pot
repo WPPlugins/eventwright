@@ -1,0 +1,2682 @@
+# Copyright (C) 2026 Eventwright
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Eventwright – Events Calendar & RSVP 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/eventwright\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-25T23:21:14+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: eventwright\n"
+
+#. Plugin Name of the plugin
+#: eventwright.php
+msgid "Eventwright – Events Calendar & RSVP"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: eventwright.php
+msgid "https://wordpress.org/plugins/eventwright/"
+msgstr ""
+
+#. Description of the plugin
+#: eventwright.php
+msgid "A fast, theme-friendly events calendar with recurring events, RSVP and calendar feeds. Moves your events from The Events Calendar in one click and keeps your old links working."
+msgstr ""
+
+#. Author of the plugin
+#: eventwright.php
+msgid "Eventwright"
+msgstr ""
+
+#: includes/admin/class-admin.php:67
+#: includes/importer/class-importer-ics-page.php:504
+#: templates/event-details.php:39
+msgid "When"
+msgstr ""
+
+#: includes/admin/class-admin.php:68
+#: includes/admin/class-meta-boxes.php:194
+#: includes/class-post-types.php:98
+#: assets/js/editor.js:493
+msgid "Venue"
+msgstr ""
+
+#: includes/admin/class-admin.php:69
+#: includes/admin/class-meta-boxes.php:47
+msgid "RSVPs"
+msgstr ""
+
+#: includes/admin/class-admin.php:72
+msgid "Published"
+msgstr ""
+
+#: includes/admin/class-admin.php:87
+msgid "No date set"
+msgstr ""
+
+#. translators: %d: people on the waitlist
+#: includes/admin/class-admin.php:117
+#, php-format
+msgid "+%d waiting"
+msgstr ""
+
+#: includes/admin/class-admin.php:180
+msgid "Filter by date"
+msgstr ""
+
+#: includes/admin/class-admin.php:182
+msgid "All dates"
+msgstr ""
+
+#: includes/admin/class-admin.php:183
+msgid "Upcoming"
+msgstr ""
+
+#: includes/admin/class-admin.php:184
+msgid "Past"
+msgstr ""
+
+#: includes/admin/class-admin.php:197
+msgid "Address"
+msgstr ""
+
+#: includes/admin/class-admin.php:224
+#: includes/admin/class-settings-page.php:36
+msgid "Settings"
+msgstr ""
+
+#: includes/admin/class-admin.php:237
+msgid "Events Page"
+msgstr ""
+
+#: includes/admin/class-admin.php:254
+msgid "The Events Calendar is still active, so it keeps your /events/ and /event/ links for now. Import your events, check them, then deactivate The Events Calendar: Eventwright will take over the same links automatically."
+msgstr ""
+
+#: includes/admin/class-attendees-admin.php:58
+#: includes/class-privacy.php:102
+#: templates/rsvp-form.php:91
+msgid "Name"
+msgstr ""
+
+#: includes/admin/class-attendees-admin.php:59
+#: includes/admin/class-attendees-admin.php:244
+#: includes/class-privacy.php:106
+#: templates/rsvp-form.php:95
+msgid "Email"
+msgstr ""
+
+#: includes/admin/class-attendees-admin.php:60
+#: includes/class-post-types.php:57
+#: includes/class-privacy.php:94
+#: includes/importer/class-importer-ics-page.php:345
+#: assets/js/blocks.js:248
+msgid "Event"
+msgstr ""
+
+#: includes/admin/class-attendees-admin.php:61
+#: includes/admin/class-attendees-admin.php:246
+#: includes/class-privacy.php:114
+#: includes/class-rsvp.php:843
+msgid "People"
+msgstr ""
+
+#: includes/admin/class-attendees-admin.php:62
+#: includes/admin/class-attendees-admin.php:247
+#: includes/admin/class-meta-boxes.php:219
+#: includes/class-privacy.php:118
+#: assets/js/editor.js:603
+msgid "Status"
+msgstr ""
+
+#: includes/admin/class-attendees-admin.php:63
+#: includes/class-privacy.php:122
+msgid "Signed up"
+msgstr ""
+
+#: includes/admin/class-attendees-admin.php:139
+msgid "Filter by event"
+msgstr ""
+
+#: includes/admin/class-attendees-admin.php:140
+#: includes/class-post-types.php:67
+msgid "All events"
+msgstr ""
+
+#: includes/admin/class-attendees-admin.php:145
+msgid "Filter by status"
+msgstr ""
+
+#: includes/admin/class-attendees-admin.php:146
+msgid "Any status"
+msgstr ""
+
+#: includes/admin/class-attendees-admin.php:194
+#: includes/admin/class-meta-boxes.php:405
+msgid "Export CSV"
+msgstr ""
+
+#: includes/admin/class-attendees-admin.php:226
+msgid "RSVP details"
+msgstr ""
+
+#: includes/admin/class-attendees-admin.php:237
+msgid "Event:"
+msgstr ""
+
+#: includes/admin/class-attendees-admin.php:245
+#: includes/admin/class-meta-boxes.php:421
+#: includes/admin/class-meta-boxes.php:464
+#: includes/class-privacy.php:110
+msgid "Phone"
+msgstr ""
+
+#: includes/admin/class-attendees-admin.php:343
+msgid "You are not allowed to export these attendees."
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:39
+msgid "Event details"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:49
+msgid "Venue details"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:50
+msgid "Organizer details"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:105
+#: assets/js/editor.js:160
+msgid "Date and time"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:107
+#: includes/class-views.php:637
+#: assets/js/editor.js:163
+msgid "All day"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:110
+#: includes/importer/class-importer-ics-page.php:345
+#: assets/js/editor.js:171
+msgid "Starts"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:112
+msgid "Start time"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:114
+#: assets/js/editor.js:179
+#: assets/js/editor.js:370
+msgid "Ends"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:116
+msgid "End time"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:118
+#: assets/js/editor.js:188
+msgid "Timezone"
+msgstr ""
+
+#. translators: %s: timezone
+#: includes/admin/class-meta-boxes.php:120
+#: assets/js/editor.js:151
+#, php-format,js-format
+msgid "Site timezone (%s)"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:130
+#: includes/admin/class-meta-boxes.php:132
+#: assets/js/editor.js:257
+#: assets/js/editor.js:259
+msgid "Repeats"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:135
+#: assets/js/editor.js:262
+msgid "Does not repeat"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:136
+#: assets/js/editor.js:263
+msgid "Daily"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:137
+#: assets/js/editor.js:264
+msgid "Weekly"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:138
+#: assets/js/editor.js:265
+msgid "Monthly"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:139
+#: assets/js/editor.js:266
+msgid "Yearly"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:146
+msgid "Every"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:148
+msgid "Weekly on:"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:153
+msgid "Monthly:"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:154
+msgid "same date each month"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:155
+msgid "on the"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:156
+msgid "Which week"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:159
+#: includes/class-recurrence.php:384
+msgid "first"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:160
+#: includes/class-recurrence.php:385
+msgid "second"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:161
+#: includes/class-recurrence.php:386
+msgid "third"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:162
+#: includes/class-recurrence.php:387
+msgid "fourth"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:163
+#: includes/class-recurrence.php:389
+msgid "last"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:170
+msgid "Weekday"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:176
+msgid "Ends:"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:177
+msgid "never"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:178
+msgid "on"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:179
+msgid "End date"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:180
+msgid "after"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:181
+#: assets/js/editor.js:394
+msgid "Number of times"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:181
+msgid "times"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:184
+msgid "Extra dates (one per line, like 2026-12-24 18:00)"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:186
+msgid "Skip these dates (one per line, like 2026-12-31)"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:192
+msgid "Place and people"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:196
+msgid "No venue"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:201
+msgid "or type a new venue name"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:203
+#: includes/class-post-types.php:126
+#: includes/class-post-types.php:135
+#: assets/js/editor.js:538
+msgid "Organizers"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:209
+msgid "or type a new organizer name"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:214
+msgid "Cost (a number, \"Free\", or text like \"$10–$20\")"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:215
+#: assets/js/editor.js:600
+msgid "Event website or tickets link"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:216
+#: assets/js/editor.js:601
+msgid "Online event link"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:223
+#: assets/js/editor.js:606
+msgid "Scheduled"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:224
+#: includes/class-rsvp.php:42
+#: includes/functions.php:443
+#: assets/js/editor.js:607
+msgid "Cancelled"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:225
+#: includes/functions.php:445
+#: assets/js/editor.js:608
+msgid "Postponed"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:226
+#: includes/functions.php:447
+#: assets/js/editor.js:609
+msgid "Moved online"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:233
+#: assets/js/editor.js:618
+msgid "Hide from calendar and lists"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:238
+#: includes/admin/class-settings-page.php:199
+#: includes/importer/class-importer-tec.php:2007
+#: templates/rsvp-form.php:30
+#: assets/js/editor.js:639
+msgid "RSVP"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:239
+#: assets/js/editor.js:641
+msgid "Let people RSVP on the event page"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:242
+msgid "Places (0 = no limit)"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:243
+#: assets/js/editor.js:674
+msgid "Most people per RSVP"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:244
+#: assets/js/editor.js:686
+msgid "RSVPs close (optional)"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:247
+msgid "Waitlist when full (guests are promoted in order when a place opens)"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:385
+msgid "RSVP is off for this event. Turn it on in the event settings."
+msgstr ""
+
+#. translators: 1: people going, 2: capacity
+#: includes/admin/class-meta-boxes.php:394
+#: includes/class-rsvp.php:835
+#, php-format
+msgid "%1$d of %2$d places taken"
+msgstr ""
+
+#. translators: %d: people going
+#: includes/admin/class-meta-boxes.php:396
+#: includes/class-rsvp.php:837
+#, php-format
+msgid "%d person going"
+msgid_plural "%d people going"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: date
+#: includes/admin/class-meta-boxes.php:401
+#, php-format
+msgid "For %s"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:404
+#: assets/js/editor.js:697
+msgid "See attendees"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:416
+msgid "Street address"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:417
+msgid "City"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:418
+msgid "State / province"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:419
+msgid "Postal code"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:420
+msgid "Country"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:422
+#: includes/admin/class-meta-boxes.php:466
+#: includes/class-frontend.php:279
+#: includes/class-frontend.php:305
+#: templates/event-details.php:102
+msgid "Website"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:423
+msgid "Latitude (optional, for exact map pins)"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:424
+msgid "Longitude (optional)"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:435
+msgid "Find coordinates from the address"
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:436
+msgid "When you click the button, the address is sent to OpenStreetMap's Nominatim service to look up its coordinates. Nothing is sent otherwise."
+msgstr ""
+
+#: includes/admin/class-meta-boxes.php:465
+msgid "Email (also used as reply-to for RSVP emails)"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:35
+#: includes/admin/class-settings-page.php:106
+msgid "Eventwright settings"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:111
+msgid "Calendar"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:114
+msgid "Events page"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:122
+msgid "— None —"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:127
+msgid "The page that shows your calendar. Add the \"Events Calendar\" block to it. Its address is also the base for category links."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:131
+msgid "Default view"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:134
+#: includes/class-views.php:331
+#: assets/js/blocks.js:96
+msgid "Month"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:135
+#: includes/class-views.php:332
+#: assets/js/blocks.js:97
+msgid "Week"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:136
+#: includes/class-views.php:333
+#: assets/js/blocks.js:98
+#: assets/js/blocks.js:182
+msgid "List"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:141
+#: assets/js/blocks.js:136
+msgid "Events per list page"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:145
+#: includes/admin/class-settings-page.php:147
+msgid "Map links"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:148
+msgid "Google Maps"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:149
+msgid "OpenStreetMap"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:150
+msgid "No map links"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:152
+msgid "Only a link is shown. Nothing is loaded from map services."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:156
+msgid "Show a map"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:158
+msgid "Show a \"Show map\" button on event and venue pages (needs latitude and longitude on the venue)"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:159
+msgid "Off by default. Nothing is loaded from OpenStreetMap until a visitor clicks the button; then their browser loads the map from openstreetmap.org, which receives their IP address and the map position."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:163
+msgid "Styles"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:164
+msgid "Load Eventwright styles (turn off to style everything in your theme)"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:168
+msgid "Links"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:171
+msgid "Event address"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:175
+msgid "Venue address"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:179
+msgid "Organizer address"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:183
+msgid "Old links"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:185
+msgid "Keep links from The Events Calendar working (/events/list/, /events/2026-12/, /event/name/2026-12-01/, ?ical=1, [tribe_events])"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:190
+msgid "Money"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:193
+msgid "Currency code"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:194
+msgid "Symbol"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:195
+msgid "Used to show costs and for search engines. Example: USD and $."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:202
+msgid "New events"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:203
+msgid "Turn RSVP on for new events"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:206
+msgid "Send RSVP alerts to"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:210
+msgid "Email sender name"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:214
+msgid "Phone number"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:215
+msgid "Ask for a phone number (optional for guests)"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:219
+msgid "Removing the plugin"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:222
+msgid "Data"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:223
+msgid "Delete all events, venues, organizers and RSVPs when the plugin is deleted"
+msgstr ""
+
+#: includes/class-blocks.php:65
+#: includes/class-plugin.php:147
+#: includes/class-post-types.php:56
+#: includes/class-post-types.php:75
+#: includes/importer/class-importer-tec.php:2322
+msgid "Events"
+msgstr ""
+
+#: includes/class-frontend.php:57
+msgid "Single Event"
+msgstr ""
+
+#: includes/class-frontend.php:58
+msgid "Single Venue"
+msgstr ""
+
+#: includes/class-frontend.php:59
+msgid "Single Organizer"
+msgstr ""
+
+#: includes/class-frontend.php:66
+msgid "Added by Eventwright. Shows the details box, RSVP and other dates around the content."
+msgstr ""
+
+#: includes/class-frontend.php:85
+msgid "Could not load events. Please reload the page."
+msgstr ""
+
+#: includes/class-frontend.php:247
+msgid "Other dates"
+msgstr ""
+
+#: includes/class-frontend.php:269
+#: templates/event-details.php:63
+msgid "Map"
+msgstr ""
+
+#: includes/class-frontend.php:328
+#: includes/class-views.php:281
+#: includes/class-views.php:742
+msgid "Upcoming events"
+msgstr ""
+
+#: includes/class-frontend.php:330
+#: includes/class-views.php:716
+#: includes/class-views.php:859
+msgid "No upcoming events."
+msgstr ""
+
+#. translators: %s: venue name
+#: includes/class-maps.php:123
+#, php-format
+msgid "Map of %s"
+msgstr ""
+
+#: includes/class-maps.php:126
+#: includes/class-maps.php:127
+msgid "Show map"
+msgstr ""
+
+#: includes/class-maps.php:126
+msgid "Hide map"
+msgstr ""
+
+#: includes/class-maps.php:128
+msgid "Loads a map from OpenStreetMap when you click."
+msgstr ""
+
+#: includes/class-maps.php:179
+#: assets/js/venue-admin.js:28
+msgid "Enter an address first."
+msgstr ""
+
+#: includes/class-maps.php:200
+msgid "The address service could not be reached. Enter the coordinates by hand or try again later."
+msgstr ""
+
+#: includes/class-maps.php:203
+msgid "The address service did not answer. Try again later."
+msgstr ""
+
+#: includes/class-maps.php:207
+#: includes/class-maps.php:212
+msgid "No place found for that address."
+msgstr ""
+
+#: includes/class-maps.php:226
+#: includes/importer/class-importer-page.php:176
+msgid "Your session has expired. Reload the page and try again."
+msgstr ""
+
+#: includes/class-maps.php:229
+#: includes/importer/class-importer-ics-page.php:50
+#: includes/importer/class-importer-page.php:179
+#: includes/importer/class-importer-page.php:220
+msgid "Sorry, you are not allowed to do this."
+msgstr ""
+
+#: includes/class-maps.php:234
+msgid "Please wait a moment and try again."
+msgstr ""
+
+#: includes/class-post-types.php:58
+msgid "Add event"
+msgstr ""
+
+#: includes/class-post-types.php:59
+msgid "Add new event"
+msgstr ""
+
+#: includes/class-post-types.php:60
+msgid "Edit event"
+msgstr ""
+
+#: includes/class-post-types.php:61
+msgid "New event"
+msgstr ""
+
+#: includes/class-post-types.php:62
+msgid "View event"
+msgstr ""
+
+#: includes/class-post-types.php:63
+msgid "View events"
+msgstr ""
+
+#: includes/class-post-types.php:64
+msgid "Search events"
+msgstr ""
+
+#: includes/class-post-types.php:65
+msgid "No events found."
+msgstr ""
+
+#: includes/class-post-types.php:66
+msgid "No events found in Trash."
+msgstr ""
+
+#: includes/class-post-types.php:68
+msgid "Event archives"
+msgstr ""
+
+#: includes/class-post-types.php:69
+msgid "Insert into event"
+msgstr ""
+
+#: includes/class-post-types.php:70
+msgid "Uploaded to this event"
+msgstr ""
+
+#: includes/class-post-types.php:71
+msgid "Filter events list"
+msgstr ""
+
+#: includes/class-post-types.php:72
+msgid "Events list"
+msgstr ""
+
+#: includes/class-post-types.php:73
+msgid "Event published."
+msgstr ""
+
+#: includes/class-post-types.php:74
+msgid "Event updated."
+msgstr ""
+
+#: includes/class-post-types.php:97
+#: includes/class-post-types.php:106
+msgid "Venues"
+msgstr ""
+
+#: includes/class-post-types.php:99
+msgid "Add venue"
+msgstr ""
+
+#: includes/class-post-types.php:100
+msgid "Add new venue"
+msgstr ""
+
+#: includes/class-post-types.php:101
+msgid "Edit venue"
+msgstr ""
+
+#: includes/class-post-types.php:102
+msgid "View venue"
+msgstr ""
+
+#: includes/class-post-types.php:103
+msgid "Search venues"
+msgstr ""
+
+#: includes/class-post-types.php:104
+msgid "No venues found."
+msgstr ""
+
+#: includes/class-post-types.php:105
+msgid "No venues found in Trash."
+msgstr ""
+
+#: includes/class-post-types.php:127
+#: templates/event-details.php:87
+msgid "Organizer"
+msgid_plural "Organizers"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-post-types.php:128
+msgid "Add organizer"
+msgstr ""
+
+#: includes/class-post-types.php:129
+msgid "Add new organizer"
+msgstr ""
+
+#: includes/class-post-types.php:130
+msgid "Edit organizer"
+msgstr ""
+
+#: includes/class-post-types.php:131
+msgid "View organizer"
+msgstr ""
+
+#: includes/class-post-types.php:132
+msgid "Search organizers"
+msgstr ""
+
+#: includes/class-post-types.php:133
+msgid "No organizers found."
+msgstr ""
+
+#: includes/class-post-types.php:134
+msgid "No organizers found in Trash."
+msgstr ""
+
+#: includes/class-post-types.php:155
+#: includes/class-post-types.php:157
+msgid "Attendees"
+msgstr ""
+
+#: includes/class-post-types.php:156
+msgid "Attendee"
+msgstr ""
+
+#: includes/class-post-types.php:158
+msgid "Edit attendee"
+msgstr ""
+
+#: includes/class-post-types.php:159
+msgid "Search attendees"
+msgstr ""
+
+#: includes/class-post-types.php:160
+msgid "No attendees yet."
+msgstr ""
+
+#: includes/class-post-types.php:183
+msgid "Event categories"
+msgstr ""
+
+#: includes/class-post-types.php:184
+msgid "Event category"
+msgstr ""
+
+#: includes/class-post-types.php:185
+msgid "Categories"
+msgstr ""
+
+#: includes/class-post-types.php:186
+#: includes/class-views.php:320
+msgid "All categories"
+msgstr ""
+
+#: includes/class-post-types.php:187
+msgid "Edit category"
+msgstr ""
+
+#: includes/class-post-types.php:188
+msgid "Add new category"
+msgstr ""
+
+#: includes/class-post-types.php:189
+msgid "Search categories"
+msgstr ""
+
+#: includes/class-post-types.php:190
+msgid "No categories found."
+msgstr ""
+
+#: includes/class-privacy.php:34
+#: includes/class-privacy.php:48
+#: includes/class-privacy.php:90
+msgid "Event RSVPs"
+msgstr ""
+
+#: includes/class-privacy.php:98
+msgid "Date"
+msgstr ""
+
+#: includes/class-privacy.php:164
+msgid "When you RSVP to an event, we store the name, email address, number of people and (if asked) phone number you enter, so we can keep the guest list, send you a confirmation and let you cancel. The event organizer and site administrators can see this information. You can ask us to export or delete it."
+msgstr ""
+
+#: includes/class-recurrence.php:358
+msgid "On several dates"
+msgstr ""
+
+#. translators: %d: number of days
+#: includes/class-recurrence.php:364
+msgid "Every day"
+msgstr ""
+
+#. translators: %d: number of days
+#: includes/class-recurrence.php:364
+#, php-format
+msgid "Every %d day"
+msgid_plural "Every %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of weeks
+#: includes/class-recurrence.php:368
+msgid "Every week"
+msgstr ""
+
+#. translators: %d: number of weeks
+#: includes/class-recurrence.php:368
+#, php-format
+msgid "Every %d week"
+msgid_plural "Every %d weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: "Every week", 2: list of weekdays
+#: includes/class-recurrence.php:376
+#, php-format
+msgid "%1$s on %2$s"
+msgstr ""
+
+#. translators: %d: number of months
+#: includes/class-recurrence.php:381
+msgid "Every month"
+msgstr ""
+
+#. translators: %d: number of months
+#: includes/class-recurrence.php:381
+#, php-format
+msgid "Every %d month"
+msgid_plural "Every %d months"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-recurrence.php:388
+msgid "fifth"
+msgstr ""
+
+#. translators: 1: "Every month", 2: ordinal like "second", 3: weekday
+#: includes/class-recurrence.php:392
+#, php-format
+msgid "%1$s on the %2$s %3$s"
+msgstr ""
+
+#. translators: 1: "Every month", 2: day of month number
+#: includes/class-recurrence.php:395
+#, php-format
+msgid "%1$s on day %2$d"
+msgstr ""
+
+#. translators: %d: number of years
+#: includes/class-recurrence.php:401
+msgid "Every year"
+msgstr ""
+
+#. translators: %d: number of years
+#: includes/class-recurrence.php:401
+#, php-format
+msgid "Every %d year"
+msgid_plural "Every %d years"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: rule text, 2: date
+#: includes/class-recurrence.php:406
+#, php-format
+msgid "%1$s, until %2$s"
+msgstr ""
+
+#. translators: 1: rule text, 2: number of times
+#: includes/class-recurrence.php:409
+#, php-format
+msgid "%1$s, %2$d time"
+msgid_plural "%1$s, %2$d times"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-rsvp.php:39
+msgid "Going"
+msgstr ""
+
+#: includes/class-rsvp.php:40
+msgid "Waitlist"
+msgstr ""
+
+#: includes/class-rsvp.php:41
+msgid "Not going"
+msgstr ""
+
+#. translators: %s: event title
+#: includes/class-rsvp.php:671
+#, php-format
+msgid "A place opened up: %s"
+msgstr ""
+
+#. translators: 1: attendee name, 2: event summary, 3: number of people, 4: calendar file link, 5: cancel link, 6: site name
+#: includes/class-rsvp.php:674
+#, php-format
+msgid ""
+"Hi %1$s,\n"
+"\n"
+"Good news: a place opened up and you're now on the list for:\n"
+"\n"
+"%2$s\n"
+"\n"
+"People: %3$d\n"
+"\n"
+"Add it to your calendar: %4$s\n"
+"\n"
+"Can't come after all? Cancel here so someone else can have your place: %5$s\n"
+"\n"
+"— %6$s"
+msgstr ""
+
+#. translators: %s: event title
+#: includes/class-rsvp.php:754
+#, php-format
+msgid "You're on the waitlist: %s"
+msgstr ""
+
+#. translators: 1: attendee name, 2: event summary, 3: number of people, 4: cancel link, 5: site name
+#: includes/class-rsvp.php:757
+#, php-format
+msgid ""
+"Hi %1$s,\n"
+"\n"
+"This event is full, so we put you on the waitlist for:\n"
+"\n"
+"%2$s\n"
+"\n"
+"People: %3$d\n"
+"\n"
+"If a place opens up we will email you straight away. Don't want to wait any more? Leave the waitlist here: %4$s\n"
+"\n"
+"— %5$s"
+msgstr ""
+
+#. translators: %s: event title
+#: includes/class-rsvp.php:766
+#, php-format
+msgid "You're going: %s"
+msgstr ""
+
+#. translators: 1: attendee name, 2: event summary, 3: number of people, 4: calendar file link, 5: cancel link, 6: site name
+#: includes/class-rsvp.php:769
+#, php-format
+msgid ""
+"Hi %1$s,\n"
+"\n"
+"You're on the list for:\n"
+"\n"
+"%2$s\n"
+"\n"
+"People: %3$d\n"
+"\n"
+"Add it to your calendar: %4$s\n"
+"\n"
+"Can't come? Cancel here: %5$s\n"
+"\n"
+"— %6$s"
+msgstr ""
+
+#. translators: 1: attendee name, 2: event title
+#: includes/class-rsvp.php:826
+#, php-format
+msgid "RSVP cancelled: %1$s for %2$s"
+msgstr ""
+
+#. translators: 1: attendee name, 2: event title
+#: includes/class-rsvp.php:830
+#, php-format
+msgid "New waitlist sign-up: %1$s for %2$s"
+msgstr ""
+
+#. translators: 1: attendee name, 2: event title
+#: includes/class-rsvp.php:832
+#, php-format
+msgid "New RSVP: %1$s for %2$s"
+msgstr ""
+
+#. translators: %s: category name
+#: includes/class-views.php:226
+#, php-format
+msgid "Showing: %s"
+msgstr ""
+
+#: includes/class-views.php:228
+msgid "Show all events"
+msgstr ""
+
+#: includes/class-views.php:263
+msgid "Previous month"
+msgstr ""
+
+#: includes/class-views.php:264
+msgid "Next month"
+msgstr ""
+
+#: includes/class-views.php:266
+#: includes/class-views.php:277
+msgid "Today"
+msgstr ""
+
+#: includes/class-views.php:274
+msgid "Previous week"
+msgstr ""
+
+#: includes/class-views.php:275
+msgid "Next week"
+msgstr ""
+
+#: includes/class-views.php:281
+#: includes/class-views.php:740
+msgid "Past events"
+msgstr ""
+
+#. translators: %s: date
+#: includes/class-views.php:284
+#, php-format
+msgid "Events from %s"
+msgstr ""
+
+#: includes/class-views.php:318
+#: templates/event-details.php:109
+msgid "Category"
+msgstr ""
+
+#: includes/class-views.php:325
+msgid "Filter"
+msgstr ""
+
+#: includes/class-views.php:329
+msgid "Calendar view"
+msgstr ""
+
+#: includes/class-views.php:444
+msgid "No events this week."
+msgstr ""
+
+#. translators: %d: number of more events
+#: includes/class-views.php:535
+#, php-format
+msgid "+%d more"
+msgid_plural "+%d more"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: month and year
+#: includes/class-views.php:670
+#, php-format
+msgid "No events in %s."
+msgstr ""
+
+#. translators: %s: month and year
+#: includes/class-views.php:676
+#, php-format
+msgid "Next events: %s"
+msgstr ""
+
+#: includes/class-views.php:716
+msgid "No past events."
+msgstr ""
+
+#: includes/class-views.php:731
+#: includes/class-views.php:745
+msgid "More events"
+msgstr ""
+
+#: includes/class-views.php:738
+msgid "Newer events"
+msgstr ""
+
+#: includes/class-views.php:738
+msgid "Earlier"
+msgstr ""
+
+#: includes/class-views.php:745
+msgid "Older events"
+msgstr ""
+
+#: includes/class-views.php:890
+msgid "View all events"
+msgstr ""
+
+#: includes/class-views.php:904
+msgid "Subscribe:"
+msgstr ""
+
+#: includes/class-views.php:905
+msgid "Google Calendar"
+msgstr ""
+
+#: includes/class-views.php:906
+msgid "Apple / Outlook"
+msgstr ""
+
+#: includes/class-views.php:907
+msgid "Download .ics"
+msgstr ""
+
+#. translators: 1: start date, 2: end date
+#: includes/functions.php:208
+#, php-format
+msgid "%1$s – %2$s"
+msgstr ""
+
+#. translators: 1: date, 2: time
+#: includes/functions.php:215
+#, php-format
+msgid "%1$s, %2$s"
+msgstr ""
+
+#. translators: 1: date, 2: start time, 3: end time
+#: includes/functions.php:218
+#, php-format
+msgid "%1$s, %2$s – %3$s"
+msgstr ""
+
+#. translators: 1: start date, 2: start time, 3: end date, 4: end time
+#: includes/functions.php:221
+#, php-format
+msgid "%1$s, %2$s – %3$s, %4$s"
+msgstr ""
+
+#: includes/functions.php:404
+msgid "Free"
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:155
+msgid "Choose a .ics file or enter a link first."
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:156
+msgid "The file could not be uploaded. Try again."
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:157
+#: includes/importer/class-importer-ics-page.php:163
+#: includes/importer/class-importer-ics.php:830
+msgid "The calendar is larger than 5 MB. Export a shorter period and try again."
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:158
+#: includes/importer/class-importer-ics.php:92
+msgid "This does not look like a calendar file (.ics)."
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:159
+msgid "No events were found in that calendar."
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:160
+msgid "The preview expired. Please choose the file again."
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:161
+#: includes/importer/class-importer-ics.php:810
+msgid "Enter a link that starts with https://"
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:162
+msgid "The calendar link could not be read. Check the address and that the calendar is public, or download the file and upload it instead."
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:164
+#: includes/importer/class-importer-ics.php:1127
+msgid "That import is no longer known."
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:165
+#: includes/importer/class-importer-ics.php:1130
+msgid "That import was already undone."
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:167
+#: templates/rsvp-form.php:26
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:196
+msgid "Import from a calendar file or link (.ics)"
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:197
+msgid "Works with Google Calendar, Outlook, Apple Calendar and any other calendar that can export an .ics file or share a calendar link. You will see a preview before anything is saved."
+msgstr ""
+
+#. translators: %s: number of events
+#: includes/importer/class-importer-ics-page.php:208
+#, php-format
+msgid "The import was undone: %s event moved to the trash."
+msgid_plural "The import was undone: %s events moved to the trash."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/importer/class-importer-ics-page.php:230
+msgid "Calendar file"
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:234
+msgid "or calendar link"
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:237
+msgid "A public https:// link to an .ics feed (up to 5 MB). Eventwright downloads it once, now; it does not stay subscribed."
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:241
+msgid "Show preview"
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:259
+msgid "Preview"
+msgstr ""
+
+#. translators: %s: number of events
+#: includes/importer/class-importer-ics-page.php:269
+#, php-format
+msgid "%s event found."
+msgid_plural "%s events found."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: new events, 2: events that already exist and will be updated
+#: includes/importer/class-importer-ics-page.php:280
+#, php-format
+msgid "%1$s will be added, %2$s already imported before will be updated."
+msgstr ""
+
+#. translators: 1: repeating events kept as a rule, 2: repeating events turned into a list of dates
+#: includes/importer/class-importer-ics-page.php:293
+#, php-format
+msgid "Repeating events: %1$s kept as a repeat rule, %2$s turned into a list of dates (their rule is too special for a simple repeat)."
+msgstr ""
+
+#. translators: %s: number of all-day events
+#: includes/importer/class-importer-ics-page.php:305
+#, php-format
+msgid "%s all-day event."
+msgid_plural "%s all-day events."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: new venues, 2: new categories
+#: includes/importer/class-importer-ics-page.php:315
+#, php-format
+msgid "New venues to create: %1$s. New categories to create: %2$s."
+msgstr ""
+
+#. translators: %s: number of cancelled events
+#: includes/importer/class-importer-ics-page.php:327
+#, php-format
+msgid "%s cancelled event will be skipped."
+msgid_plural "%s cancelled events will be skipped."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of events without a usable date
+#: includes/importer/class-importer-ics-page.php:335
+#, php-format
+msgid "%s event without a readable date will be skipped."
+msgid_plural "%s events without a readable date will be skipped."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/importer/class-importer-ics-page.php:353
+msgid "The first events are shown."
+msgstr ""
+
+#. translators: %s: number of events
+#: includes/importer/class-importer-ics-page.php:366
+#, php-format
+msgid "Import %s event"
+msgid_plural "Import %s events"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/importer/class-importer-ics-page.php:372
+msgid "Cancel"
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:387
+#: includes/importer/class-importer-page.php:393
+msgid "Import finished"
+msgstr ""
+
+#. translators: 1: events added, 2: events updated
+#: includes/importer/class-importer-ics-page.php:394
+#, php-format
+msgid "%1$s added, %2$s updated."
+msgstr ""
+
+#. translators: %s: number of repeating events
+#: includes/importer/class-importer-ics-page.php:405
+#, php-format
+msgid "%s repeating event kept as a repeat rule."
+msgid_plural "%s repeating events kept as repeat rules."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/importer/class-importer-ics-page.php:411
+msgid "These repeating events have a rule that Eventwright cannot store as a simple repeat, so they were expanded into a list of dates:"
+msgstr ""
+
+#. translators: 1: event title, 2: number of dates
+#: includes/importer/class-importer-ics-page.php:415
+#, php-format
+msgid "%1$s (%2$d dates)"
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:421
+msgid "Some of those repeat without an end. Their dates were listed for the next two years only:"
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:424
+msgid "Repeating more than once a day is not supported. Only the first date was imported for:"
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:427
+msgid "The repeat rule could not be read, so only the first date was imported for:"
+msgstr ""
+
+#. translators: %s: number of cancelled events
+#: includes/importer/class-importer-ics-page.php:435
+#, php-format
+msgid "%s cancelled event was skipped:"
+msgid_plural "%s cancelled events were skipped:"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of events without a usable date
+#: includes/importer/class-importer-ics-page.php:447
+#, php-format
+msgid "%s event without a readable date was skipped."
+msgid_plural "%s events without a readable date were skipped."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of venues
+#: includes/importer/class-importer-ics-page.php:455
+#, php-format
+msgid "%s venue created from the event locations."
+msgid_plural "%s venues created from the event locations."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/importer/class-importer-ics-page.php:483
+msgid "Undo this import"
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:484
+msgid "Moves the events this import added to the trash. Events it only updated stay as they are."
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:502
+msgid "Recent calendar imports"
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:504
+msgid "Source"
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:504
+msgid "Result"
+msgstr ""
+
+#. translators: 1: events added, 2: events updated
+#: includes/importer/class-importer-ics-page.php:515
+#, php-format
+msgid "%1$s added, %2$s updated"
+msgstr ""
+
+#: includes/importer/class-importer-ics-page.php:520
+msgid "undone"
+msgstr ""
+
+#. translators: 1: maximum, 2: number found
+#: includes/importer/class-importer-ics.php:177
+#, php-format
+msgid "The file has %2$d events. Only the first %1$d are imported; import the file again after removing those to get the rest."
+msgstr ""
+
+#. translators: %s: time zone name from the file
+#: includes/importer/class-importer-ics.php:186
+#, php-format
+msgid "The time zone \"%s\" is not known here, so those times were read as your site time zone."
+msgstr ""
+
+#: includes/importer/class-importer-ics.php:522
+#: includes/importer/class-importer-tec.php:835
+msgid "(no title)"
+msgstr ""
+
+#: includes/importer/class-importer-ics.php:823
+msgid "The calendar link could not be reached. Check the address, or download the file and upload it instead."
+msgstr ""
+
+#: includes/importer/class-importer-ics.php:826
+msgid "The calendar link did not answer with a calendar. Check that it is public."
+msgstr ""
+
+#: includes/importer/class-importer-page.php:85
+#: includes/importer/class-importer-page.php:249
+msgid "Import from The Events Calendar"
+msgstr ""
+
+#: includes/importer/class-importer-page.php:86
+msgid "Import"
+msgstr ""
+
+#. translators: %s: number of events
+#: includes/importer/class-importer-page.php:162
+#, php-format
+msgid "Found %s event from The Events Calendar. Import it in one click."
+msgid_plural "Found %s events from The Events Calendar. Import them in one click."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/importer/class-importer-page.php:167
+msgid "Import now"
+msgstr ""
+
+#: includes/importer/class-importer-page.php:183
+msgid "Unknown request."
+msgstr ""
+
+#: includes/importer/class-importer-page.php:232
+msgid "Import events"
+msgstr ""
+
+#: includes/importer/class-importer-page.php:235
+msgid "The import was undone. Everything it created has been removed. The data of The Events Calendar was never changed."
+msgstr ""
+
+#: includes/importer/class-importer-page.php:245
+msgid "An import did not finish. Click \"Import everything\" to run it again. Nothing will be duplicated."
+msgstr ""
+
+#: includes/importer/class-importer-page.php:250
+msgid "What we found"
+msgstr ""
+
+#: includes/importer/class-importer-page.php:255
+msgid "Import everything again"
+msgstr ""
+
+#: includes/importer/class-importer-page.php:255
+msgid "Import everything"
+msgstr ""
+
+#: includes/importer/class-importer-page.php:258
+msgid "Safe to run more than once: items you already imported are updated, never duplicated. The data of The Events Calendar is only read, never changed or deleted."
+msgstr ""
+
+#: includes/importer/class-importer-page.php:266
+msgid "Try again"
+msgstr ""
+
+#: includes/importer/class-importer-page.php:272
+msgid "Undo the import"
+msgstr ""
+
+#. translators: %s: number of items
+#: includes/importer/class-importer-page.php:278
+#, php-format
+msgid "Deletes the %s item this import created in Eventwright (events, venues, organizers and RSVPs), and the imported categories. Changes you made to them since are lost. The Events Calendar is not touched."
+msgid_plural "Deletes the %s items this import created in Eventwright (events, venues, organizers and RSVPs), and the imported categories. Changes you made to them since are lost. The Events Calendar is not touched."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/importer/class-importer-page.php:284
+msgid "Undo import"
+msgstr ""
+
+#: includes/importer/class-importer-page.php:304
+msgid "We did not find any events, venues, organizers or categories from The Events Calendar on this site."
+msgstr ""
+
+#. translators: %s: number
+#: includes/importer/class-importer-page.php:310
+#: includes/importer/class-importer-page.php:374
+#, php-format
+msgid "%s event"
+msgid_plural "%s events"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: "12 events", 2: number of repeating events
+#: includes/importer/class-importer-page.php:313
+#, php-format
+msgid "%1$s, including %2$s that repeats"
+msgid_plural "%1$s, including %2$s that repeat"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number
+#: includes/importer/class-importer-page.php:319
+#: includes/importer/class-importer-page.php:376
+#, php-format
+msgid "%s venue"
+msgid_plural "%s venues"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number
+#: includes/importer/class-importer-page.php:323
+#: includes/importer/class-importer-page.php:378
+#, php-format
+msgid "%s organizer"
+msgid_plural "%s organizers"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number
+#: includes/importer/class-importer-page.php:327
+#: includes/importer/class-importer-page.php:380
+#, php-format
+msgid "%s category"
+msgid_plural "%s categories"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number
+#: includes/importer/class-importer-page.php:331
+#, php-format
+msgid "%s tag (tags are shared with posts and stay as they are)"
+msgid_plural "%s tags (tags are shared with posts and stay as they are)"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number
+#: includes/importer/class-importer-page.php:335
+#, php-format
+msgid "%s RSVP seat from Event Tickets, with names and emails"
+msgid_plural "%s RSVP seats from Event Tickets, with names and emails"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/importer/class-importer-page.php:337
+msgid "Eventwright will copy:"
+msgstr ""
+
+#. translators: %s: number
+#: includes/importer/class-importer-page.php:346
+#, php-format
+msgid "%s paid-ticket attendee was found. Paid tickets are not moved in this version; the orders stay in Event Tickets."
+msgid_plural "%s paid-ticket attendees were found. Paid tickets are not moved in this version; the orders stay in Event Tickets."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number
+#: includes/importer/class-importer-page.php:350
+#, php-format
+msgid "%s event in the trash will be skipped."
+msgid_plural "%s events in the trash will be skipped."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/importer/class-importer-page.php:353
+msgid "The Events Calendar is active. That is fine: the import only reads its data. Deactivate it after checking the result."
+msgstr ""
+
+#: includes/importer/class-importer-page.php:354
+msgid "The Events Calendar is deactivated. That is fine: its data is still in your database and can be imported."
+msgstr ""
+
+#. translators: %s: number
+#: includes/importer/class-importer-page.php:382
+#, php-format
+msgid "%s RSVP"
+msgid_plural "%s RSVPs"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/importer/class-importer-page.php:393
+msgid "Last import"
+msgstr ""
+
+#. translators: %s: list like "12 events, 3 venues and 2 organizers"
+#: includes/importer/class-importer-page.php:402
+#, php-format
+msgid "Copied %s."
+msgstr ""
+
+#: includes/importer/class-importer-page.php:403
+msgid "Nothing needed copying."
+msgstr ""
+
+#. translators: 1: number of new items, 2: number of updated items
+#: includes/importer/class-importer-page.php:416
+#, php-format
+msgid "%1$s new, %2$s updated from an earlier import."
+msgstr ""
+
+#. translators: %s: number
+#: includes/importer/class-importer-page.php:420
+#, php-format
+msgid "%s repeating event keeps its repeat rule."
+msgid_plural "%s repeating events keep their repeat rule."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number
+#: includes/importer/class-importer-page.php:425
+#, php-format
+msgid "%s repeating event was copied as its list of dates (its rule could not be copied exactly). Add a repeat rule if it should go on."
+msgid_plural "%s repeating events were copied as their list of dates (their rules could not be copied exactly). Add a repeat rule if they should go on."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of events, 2: number of seats
+#: includes/importer/class-importer-page.php:429
+#, php-format
+msgid "RSVP is switched on for %1$s event; %2$s RSVP seats were copied."
+msgid_plural "RSVP is switched on for %1$s events; %2$s RSVP seats were copied."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/importer/class-importer-page.php:435
+msgid "Not imported"
+msgstr ""
+
+#: includes/importer/class-importer-page.php:446
+msgid "Worth a look"
+msgstr ""
+
+#. translators: %s: number
+#: includes/importer/class-importer-page.php:454
+#, php-format
+msgid "…and %s more."
+msgstr ""
+
+#: includes/importer/class-importer-page.php:460
+msgid "What next"
+msgstr ""
+
+#. translators: %s: link to the events list
+#: includes/importer/class-importer-page.php:471
+#, php-format
+msgid "Check a few events: open %s and compare two or three with the originals (dates, venue, RSVPs)."
+msgstr ""
+
+#: includes/importer/class-importer-page.php:472
+msgid "your events"
+msgstr ""
+
+#. translators: %s: link to the Plugins screen
+#: includes/importer/class-importer-page.php:480
+#, php-format
+msgid "Deactivate The Events Calendar (and Event Tickets, if you only used it for RSVPs) on the %s screen. Its data stays in the database, so you can switch back at any time."
+msgstr ""
+
+#: includes/importer/class-importer-page.php:481
+msgid "Plugins"
+msgstr ""
+
+#. translators: 1: events address like /events/, 2: single event address like /event/<name>
+#: includes/importer/class-importer-page.php:489
+#, php-format
+msgid "Your old links (%1$s, %2$s) now open in Eventwright."
+msgstr ""
+
+#: includes/importer/class-importer-page.php:494
+msgid "Open the calendar"
+msgstr ""
+
+#. translators: %s: number
+#: includes/importer/class-importer-page.php:515
+#, php-format
+msgid "%s event in the trash."
+msgid_plural "%s events in the trash."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number
+#: includes/importer/class-importer-page.php:518
+#, php-format
+msgid "%s paid-ticket attendee. Paid tickets are not part of this version; the orders stay in Event Tickets."
+msgid_plural "%s paid-ticket attendees. Paid tickets are not part of this version; the orders stay in Event Tickets."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number
+#: includes/importer/class-importer-page.php:521
+#, php-format
+msgid "%s RSVP seat for a page or post that is not an imported event."
+msgid_plural "%s RSVP seats for pages or posts that are not imported events."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number
+#: includes/importer/class-importer-page.php:524
+#, php-format
+msgid "%s series page (the events in it were imported)."
+msgid_plural "%s series pages (the events in them were imported)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number
+#: includes/importer/class-importer-page.php:527
+#, php-format
+msgid "%s comment on events (it stays on the old event)."
+msgid_plural "%s comments on events (they stay on the old events)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number
+#: includes/importer/class-importer-page.php:530
+#, php-format
+msgid "%s item you moved to the trash in Eventwright after an earlier import (left there)."
+msgid_plural "%s items you moved to the trash in Eventwright after an earlier import (left there)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: reason key, 2: number
+#: includes/importer/class-importer-page.php:533
+#, php-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#: includes/importer/class-importer-tec.php:464
+msgid "No import is running. Start it again."
+msgstr ""
+
+#: includes/importer/class-importer-tec.php:528
+msgid "Another import is running."
+msgstr ""
+
+#: includes/importer/class-importer-tec.php:577
+msgid "Finished."
+msgstr ""
+
+#. translators: 1: number done, 2: total
+#: includes/importer/class-importer-tec.php:611
+#, php-format
+msgid "Copying categories: %1$s of %2$s"
+msgstr ""
+
+#. translators: 1: number done, 2: total
+#: includes/importer/class-importer-tec.php:613
+#, php-format
+msgid "Copying venues: %1$s of %2$s"
+msgstr ""
+
+#. translators: 1: number done, 2: total
+#: includes/importer/class-importer-tec.php:615
+#, php-format
+msgid "Copying organizers: %1$s of %2$s"
+msgstr ""
+
+#. translators: 1: number done, 2: total
+#: includes/importer/class-importer-tec.php:617
+#, php-format
+msgid "Copying events: %1$s of %2$s"
+msgstr ""
+
+#. translators: 1: number done, 2: total
+#: includes/importer/class-importer-tec.php:619
+#: includes/importer/class-importer-tec.php:621
+#, php-format
+msgid "Copying RSVPs: %1$s of %2$s"
+msgstr ""
+
+#: includes/importer/class-importer-tec.php:625
+msgid "Setting up your calendar page and links…"
+msgstr ""
+
+#. translators: 1: kind of item (event, venue…), 2: ID in The Events Calendar, 3: error message
+#: includes/importer/class-importer-tec.php:825
+#, php-format
+msgid "Could not import %1$s #%2$d: %3$s"
+msgstr ""
+
+#. translators: 1: title, 2: ID
+#: includes/importer/class-importer-tec.php:837
+#, php-format
+msgid "\"%1$s\" (#%2$d)"
+msgstr ""
+
+#: includes/importer/class-importer-tec.php:866
+msgid "category"
+msgstr ""
+
+#. translators: 1: category name, 2: new slug, 3: old slug
+#: includes/importer/class-importer-tec.php:986
+#, php-format
+msgid "Category \"%1$s\" got the address name \"%2$s\" instead of \"%3$s\", which was already taken."
+msgstr ""
+
+#: includes/importer/class-importer-tec.php:1010
+msgid "venue"
+msgstr ""
+
+#: includes/importer/class-importer-tec.php:1010
+msgid "organizer"
+msgstr ""
+
+#: includes/importer/class-importer-tec.php:1110
+msgid "event"
+msgstr ""
+
+#. translators: %s: event title and ID
+#: includes/importer/class-importer-tec.php:1188
+#, php-format
+msgid "Event %s has no start date. It was imported without a date; add one in Eventwright."
+msgstr ""
+
+#. translators: %s: event title and ID
+#: includes/importer/class-importer-tec.php:1217
+#, php-format
+msgid "Event %s had more than one venue. Only the first one was kept."
+msgstr ""
+
+#. translators: %s: event title and ID
+#: includes/importer/class-importer-tec.php:1221
+#, php-format
+msgid "The venue of event %s was not found (it may be in the trash), so the event has no venue."
+msgstr ""
+
+#. translators: 1: number, 2: event title and ID
+#: includes/importer/class-importer-tec.php:1236
+#, php-format
+msgid "%1$d organizer of event %2$s was not found and was left out."
+msgid_plural "%1$d organizers of event %2$s were not found and were left out."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: event title and ID
+#: includes/importer/class-importer-tec.php:1272
+#, php-format
+msgid "The RSVP of event %s had a capacity of 0. Eventwright treats 0 as \"no limit\"; set a limit if you need one."
+msgstr ""
+
+#. translators: %s: event title and ID
+#: includes/importer/class-importer-tec.php:1430
+#, php-format
+msgid "Event %s was a repeating event, but its other dates were not found. Only its first date was imported."
+msgstr ""
+
+#. translators: 1: event title and ID, 2: maximum number of dates
+#: includes/importer/class-importer-tec.php:1530
+#, php-format
+msgid "Event %1$s has more dates than Eventwright keeps per event (%2$d). Later dates were left out."
+msgstr ""
+
+#: includes/importer/class-importer-tec.php:2330
+msgid "The calendar page could not be created. Create a page with the [eventwright_calendar] shortcode and choose it in Eventwright settings."
+msgstr ""
+
+#. translators: 1: other page title, 2: slug, 3: calendar page URL
+#: includes/importer/class-importer-tec.php:2354
+#, php-format
+msgid "The page \"%1$s\" already uses the address /%2$s/, so the calendar page is at %3$s. Rename or delete that page so old links reach the calendar."
+msgstr ""
+
+#. translators: 1: slug, 2: calendar page URL
+#: includes/importer/class-importer-tec.php:2362
+#, php-format
+msgid "The calendar page sits under another page (%2$s), so /%1$s/ does not reach it. Move it to the top level."
+msgstr ""
+
+#. translators: %s: slug
+#: includes/importer/class-importer-tec.php:2372
+#, php-format
+msgid "The calendar page could not take the address /%s/. Another item already uses it."
+msgstr ""
+
+#: includes/importer/class-importer-tec.php:2377
+msgid "The calendar page is not published yet. Publish it so visitors can see your events."
+msgstr ""
+
+#. translators: 1: item title and ID, 2: slug
+#: includes/importer/class-importer-tec.php:2645
+#, php-format
+msgid "%1$s could not keep its address name \"%2$s\" because another Eventwright item already uses it."
+msgstr ""
+
+#: templates/event-details.php:33
+msgid "This event has passed."
+msgstr ""
+
+#: templates/event-details.php:51
+msgid "Where"
+msgstr ""
+
+#: templates/event-details.php:72
+msgid "Online"
+msgstr ""
+
+#: templates/event-details.php:73
+msgid "Join online"
+msgstr ""
+
+#: templates/event-details.php:80
+#: assets/js/editor.js:599
+msgid "Cost"
+msgstr ""
+
+#: templates/event-details.php:146
+msgid "Add to calendar:"
+msgstr ""
+
+#: templates/event-details.php:147
+msgid "Google"
+msgstr ""
+
+#: templates/event-details.php:149
+msgid "Apple / Outlook (.ics)"
+msgstr ""
+
+#: templates/rsvp-form.php:16
+msgid "You're on the list. We've sent you a confirmation email."
+msgstr ""
+
+#: templates/rsvp-form.php:17
+msgid "You're on the waitlist. We've emailed you, and we'll write again if a place opens up."
+msgstr ""
+
+#: templates/rsvp-form.php:18
+msgid "Your RSVP has been updated."
+msgstr ""
+
+#: templates/rsvp-form.php:19
+msgid "Your RSVP has been cancelled."
+msgstr ""
+
+#: templates/rsvp-form.php:20
+msgid "Sorry, this event is full."
+msgstr ""
+
+#: templates/rsvp-form.php:21
+msgid "Not enough places left for that many people. Please choose fewer."
+msgstr ""
+
+#: templates/rsvp-form.php:22
+#: templates/rsvp-form.php:80
+msgid "RSVPs are closed for this event."
+msgstr ""
+
+#: templates/rsvp-form.php:23
+msgid "Please enter your name and a valid email address."
+msgstr ""
+
+#: templates/rsvp-form.php:24
+msgid "Too many tries. Please wait a few minutes and try again."
+msgstr ""
+
+#: templates/rsvp-form.php:25
+msgid "The form expired. Please try again."
+msgstr ""
+
+#: templates/rsvp-form.php:38
+msgid "This RSVP is already cancelled."
+msgstr ""
+
+#. translators: %s: attendee name
+#: templates/rsvp-form.php:44
+#, php-format
+msgid "Cancel the RSVP for %s?"
+msgstr ""
+
+#: templates/rsvp-form.php:50
+msgid "Yes, cancel my RSVP"
+msgstr ""
+
+#. translators: %d: places left
+#: templates/rsvp-form.php:60
+#, php-format
+msgid "%d place left"
+msgid_plural "%d places left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/rsvp-form.php:62
+msgid "This event is full. You can join the waitlist and we will email you if a place opens up."
+msgstr ""
+
+#: templates/rsvp-form.php:64
+msgid "This event is full."
+msgstr ""
+
+#: templates/rsvp-form.php:71
+msgid "To leave the waitlist, use the link in your email."
+msgstr ""
+
+#: templates/rsvp-form.php:74
+msgid "To change or cancel, use the link in your confirmation email."
+msgstr ""
+
+#: templates/rsvp-form.php:76
+msgid "RSVP for someone else"
+msgstr ""
+
+#: templates/rsvp-form.php:88
+msgid "Leave this empty"
+msgstr ""
+
+#: templates/rsvp-form.php:100
+msgid "Phone (optional)"
+msgstr ""
+
+#: templates/rsvp-form.php:106
+msgid "How many people (including you)?"
+msgstr ""
+
+#: templates/rsvp-form.php:126
+msgid "Join the waitlist"
+msgstr ""
+
+#: templates/rsvp-form.php:126
+msgid "I'm going"
+msgstr ""
+
+#: assets/js/blocks.js:31
+msgid "Only these categories"
+msgstr ""
+
+#: assets/js/blocks.js:66
+msgid "Nothing to show yet"
+msgstr ""
+
+#: assets/js/blocks.js:66
+msgid "Add an event with a date, or pick another event."
+msgstr ""
+
+#: assets/js/blocks.js:91
+msgid "Calendar settings"
+msgstr ""
+
+#: assets/js/blocks.js:93
+msgid "Start with"
+msgstr ""
+
+#: assets/js/blocks.js:112
+msgid "Show category filter"
+msgstr ""
+
+#: assets/js/blocks.js:120
+msgid "Show subscribe links"
+msgstr ""
+
+#: assets/js/blocks.js:128
+msgid "Show images in the list"
+msgstr ""
+
+#: assets/js/blocks.js:167
+msgid "List settings"
+msgstr ""
+
+#: assets/js/blocks.js:169
+msgid "Number of events"
+msgstr ""
+
+#: assets/js/blocks.js:179
+msgid "Layout"
+msgstr ""
+
+#: assets/js/blocks.js:183
+msgid "Cards"
+msgstr ""
+
+#: assets/js/blocks.js:197
+msgid "Show images"
+msgstr ""
+
+#: assets/js/blocks.js:205
+msgid "Show venue"
+msgstr ""
+
+#: assets/js/blocks.js:213
+msgid "Show \"View all events\" link"
+msgstr ""
+
+#: assets/js/blocks.js:250
+msgid "Event ID (leave empty on event pages)"
+msgstr ""
+
+#: assets/js/blocks.js:271
+msgid "Shows the details of the event. Use it on event pages, or enter an event ID in the block settings."
+msgstr ""
+
+#: assets/js/blocks.js:272
+msgid "Shows the RSVP form. Use it on event pages, or enter an event ID in the block settings."
+msgstr ""
+
+#: assets/js/editor.js:21
+msgid "Mon"
+msgstr ""
+
+#: assets/js/editor.js:22
+msgid "Tue"
+msgstr ""
+
+#: assets/js/editor.js:23
+msgid "Wed"
+msgstr ""
+
+#: assets/js/editor.js:24
+msgid "Thu"
+msgstr ""
+
+#: assets/js/editor.js:25
+msgid "Fri"
+msgstr ""
+
+#: assets/js/editor.js:26
+msgid "Sat"
+msgstr ""
+
+#: assets/js/editor.js:27
+msgid "Sun"
+msgstr ""
+
+#: assets/js/editor.js:30
+msgid "Monday"
+msgstr ""
+
+#: assets/js/editor.js:31
+msgid "Tuesday"
+msgstr ""
+
+#: assets/js/editor.js:32
+msgid "Wednesday"
+msgstr ""
+
+#: assets/js/editor.js:33
+msgid "Thursday"
+msgstr ""
+
+#: assets/js/editor.js:34
+msgid "Friday"
+msgstr ""
+
+#: assets/js/editor.js:35
+msgid "Saturday"
+msgstr ""
+
+#: assets/js/editor.js:36
+msgid "Sunday"
+msgstr ""
+
+#: assets/js/editor.js:97
+#, js-format
+msgid "(no title) #%d"
+msgstr ""
+
+#: assets/js/editor.js:161
+msgid "Set a start date so the event shows in the calendar."
+msgstr ""
+
+#: assets/js/editor.js:186
+msgid "The end is before the start."
+msgstr ""
+
+#: assets/js/editor.js:249
+msgid "Repeat every … days"
+msgstr ""
+
+#: assets/js/editor.js:250
+msgid "Repeat every … weeks"
+msgstr ""
+
+#: assets/js/editor.js:251
+msgid "Repeat every … months"
+msgstr ""
+
+#: assets/js/editor.js:252
+msgid "Repeat every … years"
+msgstr ""
+
+#: assets/js/editor.js:294
+msgid "On"
+msgstr ""
+
+#: assets/js/editor.js:321
+msgid "Monthly on"
+msgstr ""
+
+#: assets/js/editor.js:324
+#, js-format
+msgid "Day %d of the month"
+msgstr ""
+
+#: assets/js/editor.js:324
+msgid "Same date each month"
+msgstr ""
+
+#: assets/js/editor.js:325
+msgid "A weekday, like \"second Tuesday\""
+msgstr ""
+
+#: assets/js/editor.js:342
+msgid "Which"
+msgstr ""
+
+#: assets/js/editor.js:345
+msgid "First"
+msgstr ""
+
+#: assets/js/editor.js:346
+msgid "Second"
+msgstr ""
+
+#: assets/js/editor.js:347
+msgid "Third"
+msgstr ""
+
+#: assets/js/editor.js:348
+msgid "Fourth"
+msgstr ""
+
+#: assets/js/editor.js:349
+msgid "Last"
+msgstr ""
+
+#: assets/js/editor.js:357
+msgid "Day"
+msgstr ""
+
+#: assets/js/editor.js:373
+msgid "Never"
+msgstr ""
+
+#: assets/js/editor.js:374
+msgid "On a date"
+msgstr ""
+
+#: assets/js/editor.js:375
+msgid "After a number of times"
+msgstr ""
+
+#: assets/js/editor.js:383
+msgid "Last date"
+msgstr ""
+
+#: assets/js/editor.js:406
+msgid "Extra dates"
+msgstr ""
+
+#: assets/js/editor.js:407
+msgid "One per line, like 2026-12-24 18:00. Uses the same length as the main date."
+msgstr ""
+
+#: assets/js/editor.js:420
+msgid "Skip these dates"
+msgstr ""
+
+#: assets/js/editor.js:421
+msgid "One per line, like 2026-12-31."
+msgstr ""
+
+#: assets/js/editor.js:491
+msgid "Venue and organizers"
+msgstr ""
+
+#: assets/js/editor.js:509
+msgid "New venue"
+msgstr ""
+
+#: assets/js/editor.js:511
+msgid "New venue name"
+msgstr ""
+
+#: assets/js/editor.js:531
+msgid "Add"
+msgstr ""
+
+#: assets/js/editor.js:535
+msgid "Edit venue address"
+msgstr ""
+
+#: assets/js/editor.js:569
+msgid "Type a new name and press Enter to add an organizer."
+msgstr ""
+
+#: assets/js/editor.js:598
+msgid "Cost, links and status"
+msgstr ""
+
+#: assets/js/editor.js:599
+#, js-format
+msgid "A number (shown as %s10), \"Free\", or any text."
+msgstr ""
+
+#: assets/js/editor.js:653
+msgid "Places"
+msgstr ""
+
+#: assets/js/editor.js:654
+msgid "0 means no limit."
+msgstr ""
+
+#: assets/js/editor.js:665
+msgid "Waitlist when full"
+msgstr ""
+
+#: assets/js/editor.js:666
+msgid "Guests join a waitlist and are promoted in order when a place opens."
+msgstr ""
+
+#: assets/js/editor.js:687
+msgid "Empty means they close when the event starts."
+msgstr ""
+
+#. translators: %d: HTTP status code
+#: assets/js/importer.js:30
+#, js-format
+msgid "The server sent an unexpected answer (HTTP %d). Try again in a moment."
+msgstr ""
+
+#: assets/js/importer.js:34
+#: assets/js/venue-admin.js:43
+msgid "Something went wrong."
+msgstr ""
+
+#: assets/js/importer.js:106
+msgid "Finished. Loading the report…"
+msgstr ""
+
+#. translators: %d: number of items left
+#: assets/js/importer.js:128
+msgid "Done."
+msgstr ""
+
+#: assets/js/importer.js:128
+#, js-format
+msgid "Removing imported items: %d left…"
+msgstr ""
+
+#: assets/js/importer.js:149
+msgid "Starting…"
+msgstr ""
+
+#: assets/js/importer.js:174
+msgid "Undo the import? Everything it created in Eventwright is deleted for good. The Events Calendar is not touched."
+msgstr ""
+
+#: assets/js/importer.js:179
+msgid "Removing imported items…"
+msgstr ""
+
+#: assets/js/venue-admin.js:36
+msgid "Looking up…"
+msgstr ""
+
+#: assets/js/venue-admin.js:47
+msgid "Found. Save the venue to keep the coordinates."
+msgstr ""
+
+#: blocks/calendar/block.json
+msgctxt "block title"
+msgid "Events Calendar"
+msgstr ""
+
+#: blocks/calendar/block.json
+msgctxt "block description"
+msgid "Month, week and list calendar of your events, with category filter and subscribe links."
+msgstr ""
+
+#: blocks/calendar/block.json
+msgctxt "block keyword"
+msgid "events"
+msgstr ""
+
+#: blocks/calendar/block.json
+msgctxt "block keyword"
+msgid "calendar"
+msgstr ""
+
+#: blocks/calendar/block.json
+msgctxt "block keyword"
+msgid "month"
+msgstr ""
+
+#: blocks/calendar/block.json
+msgctxt "block keyword"
+msgid "agenda"
+msgstr ""
+
+#: blocks/event-details/block.json
+msgctxt "block title"
+msgid "Event Details"
+msgstr ""
+
+#: blocks/event-details/block.json
+msgctxt "block description"
+msgid "Date, place, cost and organizer of the event. Add it to choose where the details appear on the event page."
+msgstr ""
+
+#: blocks/event-details/block.json
+msgctxt "block keyword"
+msgid "event"
+msgstr ""
+
+#: blocks/event-details/block.json
+msgctxt "block keyword"
+msgid "date"
+msgstr ""
+
+#: blocks/event-details/block.json
+msgctxt "block keyword"
+msgid "venue"
+msgstr ""
+
+#: blocks/event-details/block.json
+msgctxt "block keyword"
+msgid "details"
+msgstr ""
+
+#: blocks/rsvp/block.json
+msgctxt "block title"
+msgid "Event RSVP"
+msgstr ""
+
+#: blocks/rsvp/block.json
+msgctxt "block description"
+msgid "The RSVP form of the event. Add it to choose where the form appears on the event page."
+msgstr ""
+
+#: blocks/rsvp/block.json
+msgctxt "block keyword"
+msgid "rsvp"
+msgstr ""
+
+#: blocks/rsvp/block.json
+msgctxt "block keyword"
+msgid "register"
+msgstr ""
+
+#: blocks/rsvp/block.json
+msgctxt "block keyword"
+msgid "attend"
+msgstr ""
+
+#: blocks/rsvp/block.json
+msgctxt "block keyword"
+msgid "sign up"
+msgstr ""
+
+#: blocks/upcoming/block.json
+msgctxt "block title"
+msgid "Upcoming Events"
+msgstr ""
+
+#: blocks/upcoming/block.json
+msgctxt "block description"
+msgid "A short list of the next events. Good for home pages and sidebars."
+msgstr ""
+
+#: blocks/upcoming/block.json
+msgctxt "block keyword"
+msgid "upcoming"
+msgstr ""
+
+#: blocks/upcoming/block.json
+msgctxt "block keyword"
+msgid "list"
+msgstr ""
+
+#: blocks/upcoming/block.json
+msgctxt "block keyword"
+msgid "next"
+msgstr ""

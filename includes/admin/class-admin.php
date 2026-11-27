@@ -111,6 +111,11 @@ class Admin {
 				$cap   = (int) get_post_meta( $post_id, '_evwr_rsvp_capacity', true );
 				$url   = admin_url( 'edit.php?post_type=' . Post_Types::ATTENDEE . '&evwr_event=' . $post_id );
 				echo '<a href="' . esc_url( $url ) . '">' . esc_html( $cap ? $going . ' / ' . $cap : (string) $going ) . '</a>';
+				$waiting = RSVP::count_status( $post_id, RSVP::occurrence_key( $post_id, Occurrences::pick( $post_id ) ), 'waitlist' );
+				if ( $waiting ) {
+					/* translators: %d: people on the waitlist */
+					echo '<br><span class="evw-muted">' . esc_html( sprintf( __( '+%d waiting', 'eventwright' ), $waiting ) ) . '</span>';
+				}
 				break;
 		}
 	}

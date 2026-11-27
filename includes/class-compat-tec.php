@@ -28,7 +28,7 @@ class Compat_TEC {
 		'today'   => 'list',
 		'past'    => 'past',
 		'month'   => 'month',
-		'week'    => 'month',
+		'week'    => 'week',
 		'map'     => 'list',
 	);
 
@@ -61,7 +61,7 @@ class Compat_TEC {
 	 * @return array
 	 */
 	public static function query_vars( $vars ) {
-		return array_merge( $vars, array( 'evwr_view', 'evwr_month', 'evwr_day', 'evwr_date', 'evwr_ics', 'evwr_ical', 'evwr_cat', 'evwr_page' ) );
+		return array_merge( $vars, array( 'evwr_view', 'evwr_month', 'evwr_week', 'evwr_day', 'evwr_date', 'evwr_ics', 'evwr_ical', 'evwr_cat', 'evwr_page' ) );
 	}
 
 	/**
@@ -141,7 +141,8 @@ class Compat_TEC {
 			add_rewrite_rule( '^' . $p . '/(' . $views . ')/?$', 'index.php?page_id=' . $page_id . '&evwr_view=$matches[1]', 'top' );
 			add_rewrite_rule( '^' . $p . '/([0-9]{4}-[0-9]{2})/?$', 'index.php?page_id=' . $page_id . '&evwr_month=$matches[1]', 'top' );
 			add_rewrite_rule( '^' . $p . '/([0-9]{4}-[0-9]{2}-[0-9]{2})/?$', 'index.php?page_id=' . $page_id . '&evwr_view=list&evwr_day=$matches[1]', 'top' );
-			add_rewrite_rule( '^' . $p . '/(?:month|week)/([0-9]{4}-[0-9]{2})(?:-[0-9]{2})?/?$', 'index.php?page_id=' . $page_id . '&evwr_month=$matches[1]', 'top' );
+			add_rewrite_rule( '^' . $p . '/month/([0-9]{4}-[0-9]{2})(?:-[0-9]{2})?/?$', 'index.php?page_id=' . $page_id . '&evwr_month=$matches[1]', 'top' );
+			add_rewrite_rule( '^' . $p . '/week/([0-9]{4}-[0-9]{2}-[0-9]{2})/?$', 'index.php?page_id=' . $page_id . '&evwr_view=week&evwr_week=$matches[1]', 'top' );
 			add_rewrite_rule( '^' . $p . '/(?:day|list)/([0-9]{4}-[0-9]{2}-[0-9]{2})/?$', 'index.php?page_id=' . $page_id . '&evwr_view=list&evwr_day=$matches[1]', 'top' );
 			add_rewrite_rule( '^' . $p . '/tag/([^/]+)/?$', 'index.php?tag=$matches[1]&post_type=' . Post_Types::EVENT, 'top' );
 			add_rewrite_rule( '^' . $p . '/feed/?$', 'index.php?post_type=' . Post_Types::EVENT . '&feed=rss2', 'top' );

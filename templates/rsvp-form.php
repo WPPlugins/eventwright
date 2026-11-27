@@ -14,6 +14,7 @@ defined( 'ABSPATH' ) || exit;
 $eventwright_id       = (int) $args['event_id'];
 $eventwright_messages = array(
 	'done'      => array( 'success', __( "You're on the list. We've sent you a confirmation email.", 'eventwright' ) ),
+	'waitlisted' => array( 'success', __( "You're on the waitlist. We've emailed you, and we'll write again if a place opens up.", 'eventwright' ) ),
 	'updated'   => array( 'success', __( 'Your RSVP has been updated.', 'eventwright' ) ),
 	'cancelled' => array( 'success', __( 'Your RSVP has been cancelled.', 'eventwright' ) ),
 	'full'      => array( 'error', __( 'Sorry, this event is full.', 'eventwright' ) ),
@@ -57,6 +58,8 @@ $eventwright_messages = array(
 			if ( $args['remaining'] > 0 ) {
 				/* translators: %d: places left */
 				echo esc_html( sprintf( _n( '%d place left', '%d places left', $args['remaining'], 'eventwright' ), $args['remaining'] ) );
+			} elseif ( ! empty( $args['waitlist'] ) ) {
+				esc_html_e( 'This event is full. You can join the waitlist and we will email you if a place opens up.', 'eventwright' );
 			} else {
 				esc_html_e( 'This event is full.', 'eventwright' );
 			}
@@ -64,7 +67,9 @@ $eventwright_messages = array(
 		</p>
 	<?php endif; ?>
 
-	<?php if ( in_array( $args['result'], array( 'done', 'updated' ), true ) ) : ?>
+	<?php if ( 'waitlisted' === $args['result'] ) : ?>
+		<p class="evw-rsvp-again"><?php esc_html_e( 'To leave the waitlist, use the link in your email.', 'eventwright' ); ?></p>
+	<?php elseif ( in_array( $args['result'], array( 'done', 'updated' ), true ) ) : ?>
 		<p class="evw-rsvp-again">
 			<?php esc_html_e( 'To change or cancel, use the link in your confirmation email.', 'eventwright' ); ?>
 			<?php if ( ! $args['closed'] && ( null === $args['remaining'] || $args['remaining'] > 0 ) ) : ?>
@@ -73,7 +78,7 @@ $eventwright_messages = array(
 		</p>
 	<?php elseif ( $args['closed'] ) : ?>
 		<p class="evw-rsvp-closed"><?php esc_html_e( 'RSVPs are closed for this event.', 'eventwright' ); ?></p>
-	<?php elseif ( null === $args['remaining'] || $args['remaining'] > 0 ) : ?>
+	<?php elseif ( null === $args['remaining'] || $args['remaining'] > 0 || ! empty( $args['waitlist'] ) ) : ?>
 		<form class="evw-rsvp-form" method="post" action="<?php echo esc_url( $args['action'] ); ?>">
 			<input type="hidden" name="action" value="evwr_rsvp">
 			<input type="hidden" name="evwr_event" value="<?php echo esc_attr( (string) $eventwright_id ); ?>">
@@ -108,8 +113,17 @@ $eventwright_messages = array(
 			<?php else : ?>
 				<input type="hidden" name="evwr_guests" value="1">
 			<?php endif; ?>
+			<?php
+			/**
+			 * Fires inside the RSVP form, just before the submit button. Add-ons can print extra fields here.
+			 *
+			 * @param int        $event_id   Event ID.
+			 * @param array|null $occurrence Occurrence row being shown.
+			 */
+			do_action( 'eventwright_rsvp_form_before_submit', $eventwright_id, $args['occurrence'] );
+			?>
 			<p class="evw-field evw-submit">
-				<button type="submit" class="evw-btn evw-btn-primary"><?php esc_html_e( "I'm going", 'eventwright' ); ?></button>
+				<button type="submit" class="evw-btn evw-btn-primary"><?php echo ! empty( $args['waitlist'] ) ? esc_html__( 'Join the waitlist', 'eventwright' ) : esc_html__( "I'm going", 'eventwright' ); ?></button>
 			</p>
 		</form>
 	<?php endif; ?>

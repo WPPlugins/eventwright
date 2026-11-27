@@ -229,7 +229,7 @@ class Page {
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 		?>
 		<div class="wrap evw-importer">
-			<h1><?php esc_html_e( 'Import from The Events Calendar', 'eventwright' ); ?></h1>
+			<h1><?php esc_html_e( 'Import events', 'eventwright' ); ?></h1>
 
 			<?php if ( $just_undone && ! $imported ) : ?>
 				<div class="notice notice-success inline"><p><?php esc_html_e( 'The import was undone. Everything it created has been removed. The data of The Events Calendar was never changed.', 'eventwright' ); ?></p></div>
@@ -246,7 +246,8 @@ class Page {
 			<?php endif; ?>
 
 			<div class="evw-importer__card">
-				<h2><?php esc_html_e( 'What we found', 'eventwright' ); ?></h2>
+				<h2><?php esc_html_e( 'Import from The Events Calendar', 'eventwright' ); ?></h2>
+				<h3><?php esc_html_e( 'What we found', 'eventwright' ); ?></h3>
 				<?php self::render_summary( $found ); ?>
 
 				<p class="evw-importer__actions">
@@ -283,6 +284,12 @@ class Page {
 					<p><button type="button" class="button button-secondary evw-importer__undo-button" id="evw-import-undo"><?php esc_html_e( 'Undo import', 'eventwright' ); ?></button></p>
 				</div>
 			<?php endif; ?>
+
+			<?php
+			if ( class_exists( __NAMESPACE__ . '\ICS_Page' ) ) {
+				ICS_Page::render_card();
+			}
+			?>
 		</div>
 		<?php
 	}

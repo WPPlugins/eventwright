@@ -126,6 +126,11 @@
 	margin-inline-start: -1px;
 }
 
+.evw-views .evw-btn:not(:first-child):not(:last-child) {
+	border-radius: 0;
+	margin-inline-start: -1px;
+}
+
 .evw-title {
 	margin: 0 0 0 0.4rem;
 	font-size: 1.35em;
@@ -314,10 +319,93 @@
 	font-size: 0.9em;
 }
 
+.evw-agenda-item .evw-badge {
+	grid-column: 2;
+	justify-self: start;
+}
+
 .evw-agenda-venue {
 	grid-column: 2;
 	color: var(--evw-muted);
 	font-size: 0.9em;
+}
+
+/* Map (loaded on click) */
+.evw-map {
+	margin-top: 0.5rem;
+}
+
+.evw-map-note {
+	color: var(--evw-muted);
+	font-size: 0.85em;
+}
+
+.evw-map-frame iframe {
+	display: block;
+	width: 100%;
+	height: 300px;
+	margin-top: 0.5rem;
+	border: 1px solid var(--evw-line);
+	border-radius: 6px;
+}
+
+/* Week view: seven columns, one list of days on small screens */
+.evw-week {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	gap: 0.5rem;
+}
+
+.evw-week-day {
+	min-width: 0;
+	padding: 0.4rem 0.5rem;
+	border: 1px solid var(--evw-line);
+	border-radius: 6px;
+}
+
+.evw-week-day.evw-is-today {
+	border-color: currentcolor;
+}
+
+.evw-week-day.evw-is-past {
+	opacity: 0.75;
+}
+
+.evw-week-day-title {
+	margin: 0 0 0.3rem;
+	font-size: 0.9em;
+}
+
+.evw-week-date {
+	color: var(--evw-muted);
+	font-weight: 400;
+}
+
+.evw-week .evw-agenda-item {
+	display: block;
+	padding: 0.35rem 0;
+	overflow-wrap: anywhere;
+}
+
+.evw-week .evw-agenda-time,
+.evw-week .evw-agenda-venue {
+	display: block;
+}
+
+@container (max-width: 640px) {
+	.evw-week {
+		grid-template-columns: 1fr;
+	}
+	.evw-week-empty {
+		display: none;
+	}
+	.evw-week .evw-agenda-item {
+		display: grid;
+	}
+	.evw-week .evw-agenda-time,
+	.evw-week .evw-agenda-venue {
+		display: inline;
+	}
 }
 
 @container (max-width: 640px) {
@@ -336,6 +424,12 @@
 
 @supports not (container-type: inline-size) {
 	@media (max-width: 640px) {
+		.evw-week {
+			grid-template-columns: 1fr;
+		}
+		.evw-week-empty {
+			display: none;
+		}
 		.evw-month {
 			display: none;
 		}
@@ -696,5 +790,177 @@
 @media (prefers-reduced-motion: reduce) {
 	.evw-calendar.evw-loading {
 		transition: none;
+	}
+}
+
+/* Theme compatibility */
+/* Classic themes without wide-alignment support can give .alignwide/.alignfull a negative margin or a fixed width,
+   which pushes the calendar outside the page. Block themes lay these out themselves (is-layout-*), so skip those. */
+:not([class*="is-layout-"]) > .evw-block-calendar.alignwide,
+:not([class*="is-layout-"]) > .evw-block-calendar.alignfull {
+	width: auto !important;
+	max-width: 100% !important;
+	margin-inline: 0 !important;
+}
+
+.evw-calendar,
+.evw-upcoming,
+.evw-details,
+.evw-rsvp {
+	max-width: 100%;
+	min-width: 0;
+}
+
+/* Themes style bare button, select and input elements; reset the parts that matter inside our wrappers. */
+.evw-calendar .evw-btn,
+.evw-rsvp .evw-btn,
+.evw-details .evw-btn {
+	box-shadow: none;
+	text-transform: none;
+	letter-spacing: normal;
+	height: auto;
+	width: auto;
+	margin-block: 0;
+	font-family: inherit;
+	font-weight: 400;
+	text-shadow: none;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.evw-calendar a.evw-btn,
+.evw-calendar button.evw-btn {
+	background-color: transparent;
+	color: inherit;
+	border: 1px solid var(--evw-line);
+}
+
+.evw-calendar a.evw-btn:hover,
+.evw-calendar button.evw-btn:hover,
+.evw-calendar a.evw-btn:focus-visible,
+.evw-calendar button.evw-btn:focus-visible {
+	background-color: var(--evw-soft);
+	color: inherit;
+}
+
+.evw-calendar a.evw-btn[aria-current="page"],
+.evw-calendar a.evw-btn[aria-current="page"]:hover {
+	background-color: var(--evw-accent);
+	border-color: var(--evw-accent);
+	color: #fff;
+}
+
+.evw-rsvp .evw-btn.evw-btn-primary,
+.evw-calendar .evw-btn.evw-btn-primary {
+	background-color: var(--evw-accent);
+	border-color: var(--evw-accent);
+	color: #fff;
+	font-weight: 600;
+}
+
+.evw-rsvp .evw-btn.evw-btn-primary:hover,
+.evw-rsvp .evw-btn.evw-btn-primary:focus-visible {
+	background-color: color-mix(in srgb, var(--evw-accent) 85%, #000);
+	color: #fff;
+}
+
+.evw-calendar .evw-filter .evw-filter-go {
+	display: none;
+}
+
+.no-js .evw-calendar .evw-filter .evw-filter-go,
+.evw-calendar .evw-filter:not([data-evw-ready]) .evw-filter-go {
+	display: inline-flex;
+}
+
+.evw-calendar select.evw-select,
+.evw-rsvp .evw-field select,
+.evw-rsvp .evw-field input[type="text"],
+.evw-rsvp .evw-field input[type="email"],
+.evw-rsvp .evw-field input[type="tel"] {
+	width: auto;
+	max-width: 100%;
+	margin: 0;
+	box-shadow: none;
+	color: inherit;
+	font-family: inherit;
+	line-height: 1.3;
+}
+
+.evw-rsvp .evw-field input,
+.evw-rsvp .evw-field select {
+	width: 100%;
+	height: auto;
+}
+
+.evw-rsvp .evw-field {
+	margin: 0;
+	padding: 0;
+}
+
+.evw-rsvp .evw-field label {
+	color: inherit;
+	text-transform: none;
+	letter-spacing: normal;
+}
+
+/* Tables: keep the month grid ours. */
+.evw-calendar table.evw-month {
+	width: 100%;
+	table-layout: fixed;
+	border-collapse: collapse;
+	border: 0;
+	margin: 0;
+	background: transparent;
+}
+
+.evw-calendar table.evw-month th,
+.evw-calendar table.evw-month td {
+	background-color: transparent;
+	color: inherit;
+	vertical-align: top;
+	border-color: var(--evw-line);
+}
+
+.evw-calendar table.evw-month tbody tr:nth-child(odd) td,
+.evw-calendar table.evw-month tbody tr:nth-child(even) td {
+	background-color: transparent;
+}
+
+.evw-calendar table.evw-month td.evw-other-month {
+	background-color: var(--evw-soft);
+}
+
+.evw-calendar ul,
+.evw-calendar ol {
+	list-style: none;
+	margin-inline: 0;
+}
+
+.evw-calendar h2,
+.evw-calendar h3 {
+	text-transform: none;
+	letter-spacing: normal;
+}
+
+/* Keyboard focus: always visible on our controls, whatever the theme does to outlines. */
+.evw-calendar a:focus-visible,
+.evw-calendar button:focus-visible,
+.evw-calendar select:focus-visible,
+.evw-rsvp a:focus-visible,
+.evw-rsvp button:focus-visible,
+.evw-rsvp input:focus-visible,
+.evw-rsvp select:focus-visible,
+.evw-details a:focus-visible,
+.evw-upcoming a:focus-visible {
+	outline: 2px solid var(--evw-accent);
+	outline-offset: 2px;
+}
+
+/* Not enough room for the month grid (narrow column or a sidebar layout): the day list takes over.
+   Container width is the main signal; this is the fallback for browsers without container queries. */
+@container (max-width: 640px) {
+	.evw-calendar .evw-month {
+		display: none;
 	}
 }

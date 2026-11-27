@@ -132,6 +132,7 @@ class Settings_Page {
 						<td>
 							<select id="evw-s-default_view" name="<?php echo esc_attr( $opt ); ?>[default_view]">
 								<option value="month" <?php selected( Settings::get( 'default_view' ), 'month' ); ?>><?php esc_html_e( 'Month', 'eventwright' ); ?></option>
+								<option value="week" <?php selected( Settings::get( 'default_view' ), 'week' ); ?>><?php esc_html_e( 'Week', 'eventwright' ); ?></option>
 								<option value="list" <?php selected( Settings::get( 'default_view' ), 'list' ); ?>><?php esc_html_e( 'List', 'eventwright' ); ?></option>
 							</select>
 						</td>
@@ -149,6 +150,13 @@ class Settings_Page {
 								<option value="none" <?php selected( Settings::get( 'map_provider' ), 'none' ); ?>><?php esc_html_e( 'No map links', 'eventwright' ); ?></option>
 							</select>
 							<p class="description"><?php esc_html_e( 'Only a link is shown. Nothing is loaded from map services.', 'eventwright' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Show a map', 'eventwright' ); ?></th>
+						<td>
+							<?php self::checkbox( 'show_map', __( 'Show a "Show map" button on event and venue pages (needs latitude and longitude on the venue)', 'eventwright' ) ); ?>
+							<p class="description"><?php esc_html_e( 'Off by default. Nothing is loaded from OpenStreetMap until a visitor clicks the button; then their browser loads the map from openstreetmap.org, which receives their IP address and the map position.', 'eventwright' ); ?></p>
 						</td>
 					</tr>
 					<tr>
@@ -215,6 +223,16 @@ class Settings_Page {
 						<td><?php self::checkbox( 'delete_on_uninstall', __( 'Delete all events, venues, organizers and RSVPs when the plugin is deleted', 'eventwright' ) ); ?></td>
 					</tr>
 				</table>
+
+				<?php
+				/**
+				 * Fires inside the settings form, above the save button. Add-ons print their own sections here
+				 * (use field names like evwr_settings[your_key] and accept the keys with the eventwright_settings_sanitize filter).
+				 *
+				 * @param string $option_name Name of the settings option, 'evwr_settings'.
+				 */
+				do_action( 'eventwright_settings_sections', Settings::OPTION );
+				?>
 
 				<?php submit_button(); ?>
 			</form>

@@ -244,6 +244,7 @@ class Meta_Boxes {
 					self::input_row( 'rsvp_closes', __( 'RSVPs close (optional)', 'eventwright' ), $m( '_evwr_rsvp_closes' ) ? str_replace( ' ', 'T', substr( (string) $m( '_evwr_rsvp_closes' ), 0, 16 ) ) : '', 'datetime-local' );
 					?>
 				</div>
+				<p><label><input type="checkbox" name="evw[rsvp_waitlist]" value="1" <?php checked( (bool) $m( '_evwr_rsvp_waitlist' ) ); ?>> <?php esc_html_e( 'Waitlist when full (guests are promoted in order when a place opens)', 'eventwright' ); ?></label></p>
 			</fieldset>
 		</div>
 		<?php
@@ -334,6 +335,7 @@ class Meta_Boxes {
 		update_post_meta( $post_id, '_evwr_recurrence', Recurrence::sanitize_json( $rule ) );
 
 		update_post_meta( $post_id, '_evwr_rsvp_enabled', (bool) $g( 'rsvp_enabled' ) );
+		update_post_meta( $post_id, '_evwr_rsvp_waitlist', (bool) $g( 'rsvp_waitlist' ) );
 		update_post_meta( $post_id, '_evwr_rsvp_capacity', absint( $g( 'rsvp_capacity', 0 ) ) );
 		update_post_meta( $post_id, '_evwr_rsvp_max_per', absint( $g( 'rsvp_max_per', 10 ) ) );
 		update_post_meta( $post_id, '_evwr_rsvp_closes', $g( 'rsvp_closes' ) );
@@ -430,6 +432,8 @@ class Meta_Boxes {
 			self::input_row( $key, $label, (string) $val, 'website' === $key ? 'url' : 'text' );
 		}
 		echo '</div>';
+		echo '<p class="evw-geocode"><button type="button" class="button" id="evw-geocode">' . esc_html__( 'Find coordinates from the address', 'eventwright' ) . '</button> <span id="evw-geocode-status" class="evw-muted" role="status" aria-live="polite"></span></p>';
+		echo '<p class="description">' . esc_html__( 'When you click the button, the address is sent to OpenStreetMap\'s Nominatim service to look up its coordinates. Nothing is sent otherwise.', 'eventwright' ) . '</p>';
 	}
 
 	/**

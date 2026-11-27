@@ -70,11 +70,7 @@ class Attendees_Admin {
 	 * @return array
 	 */
 	public static function statuses() {
-		return array(
-			'going'     => __( 'Going', 'eventwright' ),
-			'not_going' => __( 'Not going', 'eventwright' ),
-			'cancelled' => __( 'Cancelled', 'eventwright' ),
-		);
+		return \Eventwright\RSVP::statuses();
 	}
 
 	/**
@@ -272,6 +268,11 @@ class Attendees_Admin {
 		update_post_meta( $post_id, '_evwr_guests', isset( $in['guests'] ) ? max( 1, absint( $in['guests'] ) ) : 1 );
 		$status = isset( $in['status'] ) ? sanitize_key( $in['status'] ) : 'going';
 		update_post_meta( $post_id, '_evwr_status', array_key_exists( $status, self::statuses() ) ? $status : 'going' );
+		// Fewer people going frees places for the waitlist.
+		$event_id = (int) get_post_meta( $post_id, '_evwr_event_id', true );
+		if ( $event_id ) {
+			\Eventwright\RSVP::promote_waitlist( $event_id, (string) get_post_meta( $post_id, '_evwr_occurrence', true ) );
+		}
 	}
 
 	/**
@@ -289,14 +290,12 @@ class Attendees_Admin {
 	}
 
 	/**
-	 * Download attendees as CSV.
+	 * CSV rows (header first), already made safe against formula injection.
+	 *
+	 * @param int $event_id Event (0 = all).
+	 * @return array[]
 	 */
-	public static function export() {
-		check_admin_referer( 'evwr_export_attendees' );
-		$event_id = isset( $_GET['evwr_event'] ) ? absint( $_GET['evwr_event'] ) : 0;
-		if ( $event_id ? ! current_user_can( 'edit_post', $event_id ) : ! current_user_can( 'edit_others_posts' ) ) {
-			wp_die( esc_html__( 'You are not allowed to export these attendees.', 'eventwright' ), 403 );
-		}
+	public static function csv_rows( $event_id = 0 ) {
 		$args = array(
 			'post_type'      => Post_Types::ATTENDEE,
 			'post_status'    => 'publish',
@@ -308,7 +307,41 @@ class Attendees_Admin {
 			$args['meta_key']   = '_evwr_event_id'; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 			$args['meta_value'] = (string) $event_id; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 		}
-		$posts    = get_posts( $args );
+		$rows     = array( array( 'Name', 'Email', 'Phone', 'People', 'Status', 'Event', 'Date', 'Signed up' ) );
+		$statuses = self::statuses();
+		foreach ( get_posts( $args ) as $p ) {
+			$eid = (int) get_post_meta( $p->ID, '_evwr_event_id', true );
+			$s   = get_post_meta( $p->ID, '_evwr_status', true );
+			$occ = get_post_meta( $p->ID, '_evwr_occurrence', true );
+			if ( ! $occ && $eid ) {
+				$occ = get_post_meta( $eid, '_evwr_start', true );
+			}
+			$rows[] = array_map(
+				array( __CLASS__, 'csv_safe' ),
+				array(
+					html_entity_decode( get_the_title( $p ), ENT_QUOTES, 'UTF-8' ),
+					get_post_meta( $p->ID, '_evwr_email', true ),
+					get_post_meta( $p->ID, '_evwr_phone', true ),
+					max( 1, (int) get_post_meta( $p->ID, '_evwr_guests', true ) ),
+					isset( $statuses[ $s ] ) ? $statuses[ $s ] : $s,
+					html_entity_decode( get_the_title( $eid ), ENT_QUOTES, 'UTF-8' ),
+					$occ ? substr( $occ, 0, 16 ) : '',
+					$p->post_date,
+				)
+			);
+		}
+		return $rows;
+	}
+
+	/**
+	 * Download attendees as CSV.
+	 */
+	public static function export() {
+		check_admin_referer( 'evwr_export_attendees' );
+		$event_id = isset( $_GET['evwr_event'] ) ? absint( $_GET['evwr_event'] ) : 0;
+		if ( $event_id ? ! current_user_can( 'edit_post', $event_id ) : ! current_user_can( 'edit_others_posts' ) ) {
+			wp_die( esc_html__( 'You are not allowed to export these attendees.', 'eventwright' ), 403 );
+		}
 		$filename = 'attendees' . ( $event_id ? '-' . sanitize_title( get_the_title( $event_id ) ) : '' ) . '-' . gmdate( 'Y-m-d' ) . '.csv';
 
 		nocache_headers();
@@ -316,31 +349,8 @@ class Attendees_Admin {
 		header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
 		$out = fopen( 'php://output', 'w' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Streaming download.
 		fwrite( $out, "\xEF\xBB\xBF" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- UTF-8 BOM so spreadsheets read accents.
-		fputcsv( $out, array( 'Name', 'Email', 'Phone', 'People', 'Status', 'Event', 'Date', 'Signed up' ) );
-		$statuses = self::statuses();
-		foreach ( $posts as $p ) {
-			$eid = (int) get_post_meta( $p->ID, '_evwr_event_id', true );
-			$s   = get_post_meta( $p->ID, '_evwr_status', true );
-			$occ = get_post_meta( $p->ID, '_evwr_occurrence', true );
-			if ( ! $occ && $eid ) {
-				$occ = get_post_meta( $eid, '_evwr_start', true );
-			}
-			fputcsv(
-				$out,
-				array_map(
-					array( __CLASS__, 'csv_safe' ),
-					array(
-						html_entity_decode( get_the_title( $p ), ENT_QUOTES, 'UTF-8' ),
-						get_post_meta( $p->ID, '_evwr_email', true ),
-						get_post_meta( $p->ID, '_evwr_phone', true ),
-						max( 1, (int) get_post_meta( $p->ID, '_evwr_guests', true ) ),
-						isset( $statuses[ $s ] ) ? $statuses[ $s ] : $s,
-						html_entity_decode( get_the_title( $eid ), ENT_QUOTES, 'UTF-8' ),
-						$occ ? substr( $occ, 0, 16 ) : '',
-						$p->post_date,
-					)
-				)
-			);
+		foreach ( self::csv_rows( $event_id ) as $row ) {
+			fputcsv( $out, $row );
 		}
 		fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 		exit;

@@ -42,6 +42,7 @@ final class Plugin {
 		Frontend::init();
 		Blocks::init();
 		ICal::init();
+		Maps::init();
 		RSVP::init();
 		Compat_TEC::init();
 		Privacy::init();
@@ -55,6 +56,9 @@ final class Plugin {
 			Admin\Attendees_Admin::init();
 			if ( class_exists( __NAMESPACE__ . '\\Importer\\Page' ) ) {
 				Importer\Page::init();
+			}
+			if ( class_exists( __NAMESPACE__ . '\\Importer\\ICS_Page' ) ) {
+				Importer\ICS_Page::init();
 			}
 		}
 
@@ -70,8 +74,13 @@ final class Plugin {
 	 * Create or update the database table after an update.
 	 */
 	public static function maybe_upgrade() {
-		if ( get_option( 'evwr_db_version' ) !== EVWR_DB_VERSION ) {
+		$installed = (string) get_option( 'evwr_db_version' );
+		if ( EVWR_DB_VERSION !== $installed ) {
 			Occurrences::install();
+			// 2 (plugin 1.1.0): the week view added the /events/week/YYYY-MM-DD/ link, so rewrite rules need a refresh.
+			if ( '' !== $installed && (int) $installed < 2 ) {
+				update_option( 'evwr_flush_rewrites', 1 );
+			}
 			update_option( 'evwr_db_version', EVWR_DB_VERSION );
 		}
 		if ( ! wp_next_scheduled( 'evwr_extend_recurrences' ) ) {

@@ -23,6 +23,63 @@ class RSVP {
 		add_action( 'admin_post_nopriv_evwr_rsvp_cancel', array( __CLASS__, 'handle_cancel' ) );
 		add_action( 'admin_post_evwr_rsvp_cancel', array( __CLASS__, 'handle_cancel' ) );
 		add_action( 'template_redirect', array( __CLASS__, 'cancel_link_redirect' ) );
+		// Page caches keep old form HTML: the front-end script asks for a fresh nonce.
+		add_action( 'wp_ajax_nopriv_evwr_rsvp_nonce', array( __CLASS__, 'ajax_nonce' ) );
+		add_action( 'wp_ajax_evwr_rsvp_nonce', array( __CLASS__, 'ajax_nonce' ) );
+		// A raised limit or a trashed attendee frees places: promote the waitlist.
+		add_action( 'updated_post_meta', array( __CLASS__, 'on_capacity_meta' ), 10, 3 );
+		add_action( 'added_post_meta', array( __CLASS__, 'on_capacity_meta' ), 10, 3 );
+		add_action( 'trashed_post', array( __CLASS__, 'on_attendee_trashed' ) );
+	}
+
+	/**
+	 * Attendee statuses (key => label). Add-ons can add their own with the eventwright_attendee_statuses filter.
+	 *
+	 * @return array
+	 */
+	public static function statuses() {
+		$statuses = array(
+			'going'     => __( 'Going', 'eventwright' ),
+			'waitlist'  => __( 'Waitlist', 'eventwright' ),
+			'not_going' => __( 'Not going', 'eventwright' ),
+			'cancelled' => __( 'Cancelled', 'eventwright' ),
+		);
+		/**
+		 * Filters the attendee statuses.
+		 *
+		 * @param array $statuses Status key => label. Keep "going", "waitlist" and "cancelled".
+		 */
+		$statuses = apply_filters( 'eventwright_attendee_statuses', $statuses );
+		return is_array( $statuses ) ? $statuses : array();
+	}
+
+	/**
+	 * Whether "Waitlist when full" is on for an event.
+	 *
+	 * @param int $event_id Event.
+	 * @return bool
+	 */
+	public static function waitlist_enabled( $event_id ) {
+		return (bool) get_post_meta( $event_id, '_evwr_rsvp_waitlist', true );
+	}
+
+	/**
+	 * Places for one date (0 = unlimited).
+	 *
+	 * @param int    $event_id Event.
+	 * @param string $occ_key  Occurrence key.
+	 * @return int
+	 */
+	public static function capacity( $event_id, $occ_key = '' ) {
+		$cap = (int) get_post_meta( $event_id, '_evwr_rsvp_capacity', true );
+		/**
+		 * Filters the number of places for an event date.
+		 *
+		 * @param int    $cap      Places (0 = unlimited).
+		 * @param int    $event_id Event ID.
+		 * @param string $occ_key  Local start of the date for repeating events, '' for one-off events.
+		 */
+		return max( 0, (int) apply_filters( 'eventwright_rsvp_capacity', $cap, (int) $event_id, (string) $occ_key ) );
 	}
 
 	/**
@@ -54,16 +111,28 @@ class RSVP {
 	 * @return int
 	 */
 	public static function going_count( $event_id, $occ_key = '' ) {
+		return self::count_status( $event_id, $occ_key, 'going' );
+	}
+
+	/**
+	 * Number of people with a status (going, waitlist, ...) for one date.
+	 *
+	 * @param int    $event_id Event.
+	 * @param string $occ_key  Occurrence key.
+	 * @param string $status   Status.
+	 * @return int
+	 */
+	public static function count_status( $event_id, $occ_key, $status ) {
 		global $wpdb;
 		$sql = "SELECT COALESCE(SUM(CAST(g.meta_value AS UNSIGNED)),0)
 			FROM {$wpdb->posts} p
 			INNER JOIN {$wpdb->postmeta} e ON e.post_id = p.ID AND e.meta_key = '_evwr_event_id' AND e.meta_value = %s
-			INNER JOIN {$wpdb->postmeta} s ON s.post_id = p.ID AND s.meta_key = '_evwr_status' AND s.meta_value = 'going'
+			INNER JOIN {$wpdb->postmeta} s ON s.post_id = p.ID AND s.meta_key = '_evwr_status' AND s.meta_value = %s
 			INNER JOIN {$wpdb->postmeta} g ON g.post_id = p.ID AND g.meta_key = '_evwr_guests'
 			LEFT JOIN {$wpdb->postmeta} o ON o.post_id = p.ID AND o.meta_key = '_evwr_occurrence'
 			WHERE p.post_type = %s AND p.post_status = 'publish' AND COALESCE(o.meta_value,'') = %s";
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Prepared here.
-		return (int) $wpdb->get_var( $wpdb->prepare( $sql, (string) (int) $event_id, Post_Types::ATTENDEE, (string) $occ_key ) );
+		return (int) $wpdb->get_var( $wpdb->prepare( $sql, (string) (int) $event_id, sanitize_key( $status ), Post_Types::ATTENDEE, (string) $occ_key ) );
 	}
 
 	/**
@@ -74,7 +143,7 @@ class RSVP {
 	 * @return int|null
 	 */
 	public static function remaining( $event_id, $occ_key = '' ) {
-		$cap = (int) get_post_meta( $event_id, '_evwr_rsvp_capacity', true );
+		$cap = self::capacity( $event_id, $occ_key );
 		if ( ! $cap ) {
 			return null;
 		}
@@ -126,6 +195,24 @@ class RSVP {
 	 * @return string
 	 */
 	public static function render( $event_id ) {
+		$html = self::render_default( $event_id );
+		/**
+		 * Filters (or replaces) the RSVP section HTML of an event page and of the RSVP block.
+		 *
+		 * @param string $html     The HTML ('' when there is nothing to show).
+		 * @param int    $event_id Event ID.
+		 * @param array|null $occ  Occurrence row being shown.
+		 */
+		return (string) apply_filters( 'eventwright_rsvp_html', $html, (int) $event_id, Occurrences::pick( $event_id, Frontend::requested_date() ) );
+	}
+
+	/**
+	 * The built-in RSVP section.
+	 *
+	 * @param int $event_id Event.
+	 * @return string
+	 */
+	private static function render_default( $event_id ) {
 		if ( ! self::enabled( $event_id ) ) {
 			return '';
 		}
@@ -154,7 +241,9 @@ class RSVP {
 				'occurrence'      => $occ,
 				'occurrence_key'  => $occ_key,
 				'remaining'       => $left,
-				'max_per'         => null === $left ? $max_per : max( 0, min( $max_per, $left ) ),
+				'max_per'         => null === $left || ( 0 === $left && self::waitlist_enabled( $event_id ) ) ? $max_per : max( 0, min( $max_per, $left ) ),
+				'waitlist'        => 0 === $left && self::waitlist_enabled( $event_id ),
+				'waiting'         => self::count_status( $event_id, $occ_key, 'waitlist' ),
 				'going'           => self::going_count( $event_id, $occ_key ),
 				'closed'          => $closed,
 				'result'          => $result,
@@ -227,9 +316,20 @@ class RSVP {
 		update_post_meta( $id, '_evwr_email', sanitize_email( $data['email'] ) );
 		update_post_meta( $id, '_evwr_phone', sanitize_text_field( $data['phone'] ) );
 		update_post_meta( $id, '_evwr_guests', max( 1, (int) $data['guests'] ) );
-		update_post_meta( $id, '_evwr_status', in_array( $data['status'], array( 'going', 'not_going', 'cancelled' ), true ) ? $data['status'] : 'going' );
+		$status = array_key_exists( $data['status'], self::statuses() ) ? $data['status'] : 'going';
+		update_post_meta( $id, '_evwr_status', $status );
 		update_post_meta( $id, '_evwr_token', wp_generate_password( 32, false ) );
 		update_post_meta( $id, '_evwr_source', sanitize_key( $data['source'] ) );
+		/**
+		 * Fires after a new RSVP (attendee record) was created, from the form, the admin or an import.
+		 *
+		 * @param int    $attendee_id Attendee post ID.
+		 * @param int    $event_id    Event ID.
+		 * @param string $occ_key     Local start of the date for repeating events, '' otherwise.
+		 * @param string $status      Status (going, waitlist, ...).
+		 * @param string $source      form, admin, tec_import, or an add-on's own key.
+		 */
+		do_action( 'eventwright_rsvp_created', $id, (int) $data['event_id'], (string) $data['occurrence'], $status, sanitize_key( $data['source'] ) );
 		return $id;
 	}
 
@@ -255,6 +355,31 @@ class RSVP {
 		$url = add_query_arg( 'evwr_rsvp', $code, $url ) . '#evw-rsvp';
 		wp_safe_redirect( $url );
 		exit;
+	}
+
+	/**
+	 * Public AJAX: hand out a fresh nonce for the RSVP form of a published event, or for the cancel form of a
+	 * valid cancel token. Nothing else is returned, and the answer is never cached. The nonce is still checked
+	 * in full when the form is submitted.
+	 */
+	public static function ajax_nonce() {
+		nocache_headers();
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Public, read-only: it only returns a nonce for a published event.
+		$token = isset( $_POST['token'] ) ? sanitize_text_field( wp_unslash( $_POST['token'] ) ) : '';
+		if ( '' !== $token ) {
+			$attendee = self::find_by_token( $token );
+			if ( ! $attendee ) {
+				wp_send_json_error( null, 404 );
+			}
+			wp_send_json_success( array( 'nonce' => wp_create_nonce( 'evwr_rsvp_cancel' ) ) );
+		}
+		$event_id = isset( $_POST['event'] ) ? absint( $_POST['event'] ) : 0;
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		$post = $event_id ? get_post( $event_id ) : null;
+		if ( ! $post || Post_Types::EVENT !== $post->post_type || 'publish' !== $post->post_status || ! self::enabled( $event_id ) ) {
+			wp_send_json_error( null, 404 );
+		}
+		wp_send_json_success( array( 'nonce' => wp_create_nonce( 'evwr_rsvp_' . $event_id ) ) );
 	}
 
 	/**
@@ -333,9 +458,14 @@ class RSVP {
 		if ( $existing && 'going' === get_post_meta( $existing[0]->ID, '_evwr_status', true ) ) {
 			$previous = (int) get_post_meta( $existing[0]->ID, '_evwr_guests', true );
 		}
-		$left = self::remaining( $event_id, $occ_key );
+		$left   = self::remaining( $event_id, $occ_key );
+		$status = 'going';
 		if ( null !== $left && $guests > $left + $previous ) {
-			self::back( $event_id, $occ_key, $left + $previous > 0 ? 'toomany' : 'full' );
+			if ( 0 === $left + $previous && self::waitlist_enabled( $event_id ) ) {
+				$status = 'waitlist'; // Full: join the waitlist instead.
+			} else {
+				self::back( $event_id, $occ_key, $left + $previous > 0 ? 'toomany' : 'full' );
+			}
 		}
 
 		if ( $existing ) {
@@ -347,7 +477,7 @@ class RSVP {
 				)
 			);
 			update_post_meta( $attendee_id, '_evwr_guests', $guests );
-			update_post_meta( $attendee_id, '_evwr_status', 'going' );
+			update_post_meta( $attendee_id, '_evwr_status', $status );
 			if ( $phone ) {
 				update_post_meta( $attendee_id, '_evwr_phone', $phone );
 			}
@@ -361,12 +491,16 @@ class RSVP {
 					'email'      => $email,
 					'phone'      => $phone,
 					'guests'     => $guests,
+					'status'     => $status,
 				)
 			);
 			if ( is_wp_error( $attendee_id ) ) {
 				self::back( $event_id, $occ_key, 'error' );
 			}
 			$code = 'done';
+		}
+		if ( 'waitlist' === $status ) {
+			$code = 'waitlisted';
 		}
 		do_action( 'eventwright_rsvp_saved', $attendee_id, $event_id, $occ_key, $code );
 		self::send_confirmation( $attendee_id, $occ );
@@ -412,10 +546,179 @@ class RSVP {
 			exit;
 		}
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		// Only RSVPs can be cancelled with this link. An add-on's records (for example a paid ticket) have their own rules,
+		// and cancelling one here would free the seat without a refund.
+		$current = (string) get_post_meta( $attendee->ID, '_evwr_status', true );
+		if ( ! in_array( $current, array( 'going', 'waitlist', 'not_going', 'cancelled' ), true ) ) {
+			self::back( $event_id, $occ_key, 'error' );
+		}
 		update_post_meta( $attendee->ID, '_evwr_status', 'cancelled' );
+		/**
+		 * Fires after an attendee cancelled with their cancel link.
+		 *
+		 * @param int    $attendee_id Attendee post ID.
+		 * @param int    $event_id    Event ID.
+		 * @param string $occ_key     Local start of the date for repeating events, '' otherwise.
+		 */
 		do_action( 'eventwright_rsvp_cancelled', $attendee->ID, $event_id, $occ_key );
 		self::send_notification( $attendee->ID, Occurrences::pick( $event_id, substr( $occ_key, 0, 10 ) ), true );
+		self::promote_waitlist( $event_id, $occ_key );
 		self::back( $event_id, $occ_key, 'cancelled' );
+	}
+
+	/**
+	 * Promote waitlisted guests, oldest first, while places allow. A party that does not fit in the places left
+	 * is skipped so that smaller parties behind it can still use them.
+	 *
+	 * @param int         $event_id Event.
+	 * @param string|null $occ_key  Date key; null = every date of the event that has a waitlist.
+	 * @return int[] Promoted attendee IDs.
+	 */
+	public static function promote_waitlist( $event_id, $occ_key = null ) {
+		static $running = array();
+		$event_id = (int) $event_id;
+		if ( ! $event_id || ! self::enabled( $event_id ) ) {
+			return array();
+		}
+		$keys = array();
+		if ( null === $occ_key ) {
+			foreach ( self::waitlisted( $event_id ) as $p ) {
+				$keys[ (string) get_post_meta( $p->ID, '_evwr_occurrence', true ) ] = true;
+			}
+			$keys = array_keys( $keys );
+		} else {
+			$keys = array( (string) $occ_key );
+		}
+		$promoted = array();
+		foreach ( $keys as $key ) {
+			$guard = $event_id . '|' . $key;
+			if ( isset( $running[ $guard ] ) ) {
+				continue;
+			}
+			$running[ $guard ] = true;
+			foreach ( self::waitlisted( $event_id, (string) $key ) as $p ) {
+				$left = self::remaining( $event_id, (string) $key );
+				if ( null !== $left && $left <= 0 ) {
+					break;
+				}
+				$guests = max( 1, (int) get_post_meta( $p->ID, '_evwr_guests', true ) );
+				if ( null !== $left && $guests > $left ) {
+					continue;
+				}
+				update_post_meta( $p->ID, '_evwr_status', 'going' );
+				$promoted[] = $p->ID;
+				/**
+				 * Fires after a waitlisted guest got a place.
+				 *
+				 * @param int    $attendee_id Attendee post ID.
+				 * @param int    $event_id    Event ID.
+				 * @param string $occ_key     Local start of the date for repeating events, '' otherwise.
+				 */
+				do_action( 'eventwright_rsvp_promoted', $p->ID, $event_id, (string) $key );
+				self::send_promotion( $p->ID, Occurrences::pick( $event_id, '' === $key ? '' : substr( $key, 0, 10 ) ) );
+			}
+			unset( $running[ $guard ] );
+		}
+		return $promoted;
+	}
+
+	/**
+	 * Waitlisted attendees of an event (and date), oldest first.
+	 *
+	 * @param int         $event_id Event.
+	 * @param string|null $occ_key  Date key; null = all dates.
+	 * @return \WP_Post[]
+	 */
+	public static function waitlisted( $event_id, $occ_key = null ) {
+		$meta = array(
+			array(
+				'key'   => '_evwr_event_id',
+				'value' => (string) (int) $event_id,
+			),
+			array(
+				'key'   => '_evwr_status',
+				'value' => 'waitlist',
+			),
+		);
+		if ( null !== $occ_key ) {
+			$meta[] = array(
+				'key'   => '_evwr_occurrence',
+				'value' => (string) $occ_key,
+			);
+		}
+		return get_posts(
+			array(
+				'post_type'      => Post_Types::ATTENDEE,
+				'post_status'    => 'publish',
+				'posts_per_page' => 500,
+				'orderby'        => array(
+					'date' => 'ASC',
+					'ID'   => 'ASC',
+				),
+				'no_found_rows'  => true,
+				'meta_query'     => $meta, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+			)
+		);
+	}
+
+	/**
+	 * A raised (or newly added) limit frees places.
+	 *
+	 * @param int    $meta_id  Meta ID.
+	 * @param int    $post_id  Post.
+	 * @param string $meta_key Key.
+	 */
+	public static function on_capacity_meta( $meta_id, $post_id, $meta_key ) {
+		if ( '_evwr_rsvp_capacity' === $meta_key && Post_Types::EVENT === get_post_type( $post_id ) ) {
+			self::promote_waitlist( (int) $post_id );
+		}
+	}
+
+	/**
+	 * A trashed attendee frees their places.
+	 *
+	 * @param int $post_id Post.
+	 */
+	public static function on_attendee_trashed( $post_id ) {
+		if ( Post_Types::ATTENDEE === get_post_type( $post_id ) ) {
+			$event_id = (int) get_post_meta( $post_id, '_evwr_event_id', true );
+			if ( $event_id ) {
+				self::promote_waitlist( $event_id, (string) get_post_meta( $post_id, '_evwr_occurrence', true ) );
+			}
+		}
+	}
+
+	/**
+	 * Email: "a place opened up", with the cancel link.
+	 *
+	 * @param int        $attendee_id Attendee.
+	 * @param array|null $occ         Occurrence.
+	 */
+	public static function send_promotion( $attendee_id, $occ ) {
+		$event_id = (int) get_post_meta( $attendee_id, '_evwr_event_id', true );
+		$email    = get_post_meta( $attendee_id, '_evwr_email', true );
+		if ( ! is_email( $email ) || ! apply_filters( 'eventwright_send_rsvp_promotion', true, $attendee_id ) ) {
+			return;
+		}
+		$title = html_entity_decode( get_the_title( $event_id ), ENT_QUOTES, 'UTF-8' );
+		/* translators: %s: event title */
+		$subject = sprintf( __( 'A place opened up: %s', 'eventwright' ), $title );
+		$body    = sprintf(
+			/* translators: 1: attendee name, 2: event summary, 3: number of people, 4: calendar file link, 5: cancel link, 6: site name */
+			__( "Hi %1\$s,\n\nGood news: a place opened up and you're now on the list for:\n\n%2\$s\n\nPeople: %3\$d\n\nAdd it to your calendar: %4\$s\n\nCan't come after all? Cancel here so someone else can have your place: %5\$s\n\n— %6\$s", 'eventwright' ),
+			get_the_title( $attendee_id ),
+			self::event_summary( $event_id, $occ ),
+			(int) get_post_meta( $attendee_id, '_evwr_guests', true ),
+			ICal::event_url( $event_id ),
+			self::cancel_url( $attendee_id ),
+			html_entity_decode( get_bloginfo( 'name' ), ENT_QUOTES, 'UTF-8' )
+		);
+		$headers = self::mail_headers();
+		$reply   = self::organizer_email( $event_id );
+		if ( $reply ) {
+			$headers[] = 'Reply-To: ' . $reply;
+		}
+		wp_mail( $email, $subject, apply_filters( 'eventwright_rsvp_promotion_body', $body, $attendee_id, $occ ), $headers );
 	}
 
 	/**
@@ -480,18 +783,32 @@ class RSVP {
 		}
 		$guests = (int) get_post_meta( $attendee_id, '_evwr_guests', true );
 		$title  = html_entity_decode( get_the_title( $event_id ), ENT_QUOTES, 'UTF-8' );
-		/* translators: %s: event title */
-		$subject = sprintf( __( "You're going: %s", 'eventwright' ), $title );
-		$body    = sprintf(
-			/* translators: 1: attendee name, 2: event summary, 3: number of people, 4: calendar file link, 5: cancel link, 6: site name */
-			__( "Hi %1\$s,\n\nYou're on the list for:\n\n%2\$s\n\nPeople: %3\$d\n\nAdd it to your calendar: %4\$s\n\nCan't come? Cancel here: %5\$s\n\n— %6\$s", 'eventwright' ),
-			get_the_title( $attendee_id ),
-			self::event_summary( $event_id, $occ ),
-			$guests,
-			ICal::event_url( $event_id ),
-			self::cancel_url( $attendee_id ),
-			html_entity_decode( get_bloginfo( 'name' ), ENT_QUOTES, 'UTF-8' )
-		);
+		if ( 'waitlist' === get_post_meta( $attendee_id, '_evwr_status', true ) ) {
+			/* translators: %s: event title */
+			$subject = sprintf( __( "You're on the waitlist: %s", 'eventwright' ), $title );
+			$body    = sprintf(
+				/* translators: 1: attendee name, 2: event summary, 3: number of people, 4: cancel link, 5: site name */
+				__( "Hi %1\$s,\n\nThis event is full, so we put you on the waitlist for:\n\n%2\$s\n\nPeople: %3\$d\n\nIf a place opens up we will email you straight away. Don't want to wait any more? Leave the waitlist here: %4\$s\n\n— %5\$s", 'eventwright' ),
+				get_the_title( $attendee_id ),
+				self::event_summary( $event_id, $occ ),
+				$guests,
+				self::cancel_url( $attendee_id ),
+				html_entity_decode( get_bloginfo( 'name' ), ENT_QUOTES, 'UTF-8' )
+			);
+		} else {
+			/* translators: %s: event title */
+			$subject = sprintf( __( "You're going: %s", 'eventwright' ), $title );
+			$body    = sprintf(
+				/* translators: 1: attendee name, 2: event summary, 3: number of people, 4: calendar file link, 5: cancel link, 6: site name */
+				__( "Hi %1\$s,\n\nYou're on the list for:\n\n%2\$s\n\nPeople: %3\$d\n\nAdd it to your calendar: %4\$s\n\nCan't come? Cancel here: %5\$s\n\n— %6\$s", 'eventwright' ),
+				get_the_title( $attendee_id ),
+				self::event_summary( $event_id, $occ ),
+				$guests,
+				ICal::event_url( $event_id ),
+				self::cancel_url( $attendee_id ),
+				html_entity_decode( get_bloginfo( 'name' ), ENT_QUOTES, 'UTF-8' )
+			);
+		}
 		$headers = self::mail_headers();
 		$reply   = self::organizer_email( $event_id );
 		if ( $reply ) {
@@ -534,14 +851,19 @@ class RSVP {
 		$event_id = (int) get_post_meta( $attendee_id, '_evwr_event_id', true );
 		$occ_key  = self::occurrence_key( $event_id, $occ );
 		$going    = self::going_count( $event_id, $occ_key );
-		$cap      = (int) get_post_meta( $event_id, '_evwr_rsvp_capacity', true );
+		$cap      = self::capacity( $event_id, $occ_key );
+		$waitlist = 'waitlist' === get_post_meta( $attendee_id, '_evwr_status', true );
 		$title    = html_entity_decode( get_the_title( $event_id ), ENT_QUOTES, 'UTF-8' );
 		$name     = html_entity_decode( get_the_title( $attendee_id ), ENT_QUOTES, 'UTF-8' );
 		$subject  = $cancelled
 			/* translators: 1: attendee name, 2: event title */
 			? sprintf( __( 'RSVP cancelled: %1$s for %2$s', 'eventwright' ), $name, $title )
 			/* translators: 1: attendee name, 2: event title */
-			: sprintf( __( 'New RSVP: %1$s for %2$s', 'eventwright' ), $name, $title );
+			: ( $waitlist
+				/* translators: 1: attendee name, 2: event title */
+				? sprintf( __( 'New waitlist sign-up: %1$s for %2$s', 'eventwright' ), $name, $title )
+				/* translators: 1: attendee name, 2: event title */
+				: sprintf( __( 'New RSVP: %1$s for %2$s', 'eventwright' ), $name, $title ) );
 		$total = $cap
 			/* translators: 1: people going, 2: capacity */
 			? sprintf( __( '%1$d of %2$d places taken', 'eventwright' ), $going, $cap )

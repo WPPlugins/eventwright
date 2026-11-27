@@ -5,11 +5,11 @@
 	"title": "Events Calendar",
 	"category": "eventwright",
 	"icon": "calendar-alt",
-	"description": "Month and list calendar of your events, with category filter and subscribe links.",
+	"description": "Month, week and list calendar of your events, with category filter and subscribe links.",
 	"keywords": [ "events", "calendar", "month", "agenda" ],
 	"textdomain": "eventwright",
 	"attributes": {
-		"view": { "type": "string", "default": "month", "enum": [ "month", "list" ] },
+		"view": { "type": "string", "default": "month", "enum": [ "month", "week", "list" ] },
 		"categories": { "type": "array", "default": [], "items": { "type": "integer" } },
 		"showFilters": { "type": "boolean", "default": true },
 		"showSubscribe": { "type": "boolean", "default": true },

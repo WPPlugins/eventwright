@@ -62,6 +62,7 @@ $eventwright_label = eventwright_status_label( $eventwright_event['status'] );
 					<?php if ( $eventwright_map ) : ?>
 						<a class="evw-map-link" href="<?php echo esc_url( $eventwright_map ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Map', 'eventwright' ); ?></a>
 					<?php endif; ?>
+					<?php echo Eventwright\Maps::button( $eventwright_venue ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built and escaped in Maps::button(). ?>
 				</dd>
 			</div>
 		<?php endif; ?>
@@ -118,6 +119,26 @@ $eventwright_label = eventwright_status_label( $eventwright_event['status'] );
 				</dd>
 			</div>
 		<?php endif; ?>
+		<?php
+		/**
+		 * Filters extra rows added to the end of the event details list.
+		 *
+		 * @param array      $rows  Key => array( 'label' => string, 'content' => HTML (allowed post HTML), 'class' => optional extra CSS class ).
+		 * @param array      $event Event data from eventwright_get_event().
+		 * @param array|null $occ   Occurrence row being shown.
+		 * @param array|null $venue Venue data.
+		 */
+		$eventwright_extra_rows = apply_filters( 'eventwright_event_details_rows', array(), $eventwright_event, $eventwright_occ, $eventwright_venue );
+		foreach ( is_array( $eventwright_extra_rows ) ? $eventwright_extra_rows : array() as $eventwright_row_key => $eventwright_row ) :
+			if ( ! is_array( $eventwright_row ) || ! isset( $eventwright_row['label'], $eventwright_row['content'] ) ) {
+				continue;
+			}
+			?>
+			<div class="evw-detail evw-detail-<?php echo esc_attr( sanitize_html_class( (string) $eventwright_row_key ) ); ?><?php echo ! empty( $eventwright_row['class'] ) ? ' ' . esc_attr( sanitize_html_class( $eventwright_row['class'] ) ) : ''; ?>">
+				<dt><?php echo esc_html( $eventwright_row['label'] ); ?></dt>
+				<dd><?php echo wp_kses_post( $eventwright_row['content'] ); ?></dd>
+			</div>
+		<?php endforeach; ?>
 	</dl>
 
 	<?php if ( $eventwright_occ && ! $args['is_past'] ) : ?>
